@@ -42,7 +42,7 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
    - Video render asamasina gecmeden ONCE `scenes.json` icindeki her sahne icin yuksek cozunurluklu ozel AI gorselleri (`assets/scene_01.jpg`, `scene_02.jpg`, ... ve Shorts icin 9:16 dikey versiyonlar `scene_01_shorts.jpg`, ...) uretilip diskte dogrulanmak ZORUNDADIR.
    - Tek bir gorselle (placeholder) veya eksik gorsel setiyle video uretimi kesinlikle yasaktir.
 8. Sifir Pro / Sifir Ucretli Kilit Standardi:
-   - Hicbir uretim adiminda CapCut Pro efekti, VIP filtresi veya ucretli sablon kullanilmaz.
+   - Hicbir uretim adiminda CapCut Pro efekti, Kling AI / harici ucretli video kredisi veya VIP sablon kullanilmaz. Tum hareketlendirme ve kurgu yerel RTX GPU (Blender 2.5D Paralaks + FFmpeg NVENC v2) ile sifir ek maliyetle yapilir.
 9. Dogrudan Final MP4 Ciktisi (CapCut Bagimsiz):
    - Birincil cikti kanali yerel NVIDIA RTX NVENC GPU render motorudur. Final 16:9 ve 9:16 MP4 dosyalari dogrudan bolum klasorune kaydedilir; kullanicinin CapCut'tan disari aktarma yapmasina gerek kalmaz. CapCut taslagi sadece kullanici ozellikle manuel kurgu isterse opsiyonel olarak uretilir.
 
