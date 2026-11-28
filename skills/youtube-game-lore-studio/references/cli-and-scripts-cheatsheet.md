@@ -66,7 +66,7 @@ python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scrip
 ---
 
 ## 4. Çekim Listesi, AI Görsel Prompt & SFX Motoru (`shot_list_generator.py`)
-Yazılan senaryo metnini 45-60 sahnelik zaman damgalı plana böler; her sahneye özel Kling/AI görsel promptunu ve SFX ses efektini (rüzgar, meşale çıtırtısı vb.) üretir.
+Yazılan senaryo metnini 45-60 sahnelik zaman damgalı plana böler; her sahneye özel AI (Yerel RTX FLUX/SDXL & Gemini API) görsel promptunu ve SFX ses efektini (rüzgar, meşale çıtırtısı vb.) üretir.
 
 ```bash
 # Ekrana dökmek için:

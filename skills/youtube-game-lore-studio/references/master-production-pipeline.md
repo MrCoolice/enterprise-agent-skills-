@@ -11,7 +11,7 @@ flowchart TD
     C --> D["4. Seslendirme (ElevenLabs / Studyo)<br/>(Orijinal Fonetik Koruma)"]
     D --> E["5. -14 LUFS Broadcast Mastering<br/>(Yerel FFmpeg Ses Motoru)"]
     E --> F["6. ZORUNLU GORSEL URETIM KAPISI (Videodan Once)<br/>(Her Sahne Icin Ozel AI Konsept Sanati + 9:16 Dikey Kesimler)"]
-    F --> G["7. Dogrudan Yerel GPU Final Render (RTX NVENC + Blender 2.5D)<br/>(render_video_engine.py -> 16:9 & 9:16 Hazir MP4 • Sifir Kling/CapCut Pro)"]
+    F --> G["7. Dogrudan Yerel GPU Final Render (RTX NVENC + Blender 2.5D)<br/>(render_video_engine.py -> 16:9 & 9:16 Hazir MP4 • Sifir Ucretli Video-AI / CapCut Pro)"]
     G --> H["8. Thumbnail Prompt & Baslik Mimarisi<br/>(60-30-10 Kontrast + 3 Baslik Testi)"]
     H --> I["9. 3x Shorts Hunisi & Gomulu Altyazi<br/>(Pzt/Car/Cmt 20:30 • Iliskili Video)"]
     I --> J["10. Cuma 23:00 Lansmani & 48 Saat Dongusu<br/>(FSEK m. 35 Zirhi • Ilk Yorum Sabitleme)"]
@@ -93,7 +93,7 @@ CapCut icinden manuel "Disa Aktar" yapmaya gerek kalmadan, dogrudan YouTube'a yu
 ```powershell
 python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\render_video_engine.py --scenes-json "scenes_16x9.json" --audio "mastered_ses.mp3" --output "EP01_16x9.mp4"
 ```
-- **Sifir Pro / Sifir Harici Kredi:** CapCut Pro veya Kling AI kredisi kullanmadan, yerel RTX 4070 uzerinde 1080p/4K H.264 NVENC MP4 uretilir.
+- **Sifir Pro / Sifir Harici Video Kredisi:** CapCut Pro veya ucretli harici video-AI kredisi kullanmadan, yerel RTX 4070 uzerinde 1080p/4K H.264 NVENC MP4 uretilir.
 - **Sinematik Katmanlar:** 5 doruk sahnede yerel **Blender 2.5D Derinlik Paralaks**, tum videoda 1.0 sn yumusak erime (`xfade`), titresimsiz Ken Burns, kenar karartma (`vignette`) ve yavas yukselen altin kul/toz parcacigi bindirmesi uygulanir.
 - **Opsiyonel CapCut Taslagi:** Yalnizca kullanici manuel kurgu talep ederse, sifir Pro efektli (`pre_applied_vip_materials: []`) ve yerel medya kopyali CapCut taslagi ek olarak uretilebilir.
 
