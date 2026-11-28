@@ -1,20 +1,20 @@
-﻿# ⛓️ Gece Lore Uçtan Uca Üretim Zinciri (The Master Pipeline)
+﻿# Gece Lore Uctan Uca Uretim Zinciri (The Master Pipeline)
 
-Bu doküman, bir fikrin akla düşmesinden YouTube ve Shorts'ta yayına girmesine kadar geçen **10 adımlık operasyonel üretim zincirini** tanımlar. Her video istisnasız bu hattan geçer.
+Bu dokuman, bir fikrin akla dusmesinden YouTube ve Shorts'ta yayina girmesine kadar gecen **10 adimlik operasyonel uretim zincirini** tanimlar. Her video istisnasiz bu hattan gecer.
 
 ---
 
 ```mermaid
 flowchart TD
-    A["1. Çok Kaynaklı Trend Radarı<br/>(Google Trends + Reddit + Vizyon)"] --> B["2. LORE TEYİT & KANON DOĞRULAMA KAPISI<br/>(Kitap/Kodeks/Wiki Kanıt Dosyası • Kullanıcı Onayı)"]
-    B --> C["3. Doğrulanmış Senaryo & Fonetik Kılavuz<br/>(1.800–2.200 Kelime • 4 Perde)"]
-    C --> D["4. Gardırop Akustiğinde Ses Kaydı<br/>(OnePlus / Çene Hizası 45°)"]
+    A["1. Cok Kaynakli Trend Radari<br/>(Google Trends + Reddit + Vizyon)"] --> B["2. LORE TEYIT & KANON DOGRULAMA KAPISI<br/>(Kitap/Kodeks/Wiki Kanit Dosyasi • Kullanici Onayi)"]
+    B --> C["3. Dogrulanmis Senaryo & Sahne Plani<br/>(SENARYO.md + scenes.json • 4 Perde)"]
+    C --> D["4. Seslendirme (ElevenLabs / Studyo)<br/>(Orijinal Fonetik Koruma)"]
     D --> E["5. -14 LUFS Broadcast Mastering<br/>(Yerel FFmpeg Ses Motoru)"]
-    E --> F["6. Görsel Cephanelik (45–60 Sahne)<br/>(Sinematikler + Blender 2.5D + Harita)"]
-    F --> G["7. CapCut Otomasyonu (1-Tık Taslak)<br/>(lore_draft_generator.py)"]
-    G --> H["8. Thumbnail Prompt & Başlık Mimarisi<br/>(Kling Gotik Prompt + 3 Başlık Testi)"]
-    H --> I["9. 3x Shorts Hunisi & Kinetik Altyazı<br/>(Pzt/Çar/Cmt 20:30 • İlişkili Video)"]
-    I --> J["10. Cuma 23:00 Lansmanı & 48 Saat Döngüsü<br/>(FSEK m. 35 Zırhı • İlk Yorum Sabitleme)"]
+    E --> F["6. ZORUNLU GORSEL URETIM KAPISI (Videodan Once)<br/>(Her Sahne Icin Ozel AI Konsept Sanati + 9:16 Dikey Kesimler)"]
+    F --> G["7. Dogrudan Yerel GPU Final Render (RTX NVENC)<br/>(render_video_engine.py -> 16:9 & 9:16 Hazir MP4 • Sifir CapCut Pro)"]
+    G --> H["8. Thumbnail Prompt & Baslik Mimarisi<br/>(60-30-10 Kontrast + 3 Baslik Testi)"]
+    H --> I["9. 3x Shorts Hunisi & Gomulu Altyazi<br/>(Pzt/Car/Cmt 20:30 • Iliskili Video)"]
+    I --> J["10. Cuma 23:00 Lansmani & 48 Saat Dongusu<br/>(FSEK m. 35 Zirhi • Ilk Yorum Sabitleme)"]
 ```
 
 ---
@@ -78,19 +78,24 @@ python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scrip
 
 ---
 
-## ADIM 6: Görsel ve B-Roll Toplama (45–60 Sahne)
-- 15 dakikalık videoya 45–60 sahne gerekir (ortalama 10 saniyede bir değişim).
-- 4K Resmi Sinematikler + Blender 2.5D derinlik haritalı illüstrasyonlar + Eski parşömen haritalar + Ateş/duman bindirmeleri.
-- Bütün görseller `assets/` klasöründe kronolojik sırayla numaralandırılır (`01_giris_atmosfer.jpg`, `02_karakter_yuruyus.mp4`).
+## ADIM 6: ZORUNLU GORSEL URETIM KAPISI (Videodan Once)
+> **Kritik Kural (Kural 11):** Video render motoru calistirilmadan ONCE tum sahne gorselleri uretilmis ve `assets/` klasorunde dogrulanmis olmalidir. Tek bir placeholder gorsel ile video uretimi KESINLIKLE YASAKTIR.
+
+- Her sahne icin `scenes.json` icindeki gorsel prompt kullanilarak yuksek cozunurluklu ozel AI konsept sanati uretilir (`assets/scene_01.jpg`, `scene_02.jpg`, ...).
+- 15 dakikalik tam bolum icin ortalama 45-60 benzersiz sahne gorseli, 30-45 saniyelik pilot/Shorts icin en az 4 benzersiz sahne gorseli uretilir.
+- Yatay 16:9 gorseller uretildikten hemen sonra her sahnenin 9:16 dikey Shorts kesimi (`scene_01_shorts.jpg`, ...) otomatik hazirlanir.
+- Tum gorseller diskte dogrulanmadan Adim 7'ye gecilmez.
 
 ---
 
-## ADIM 7: CapCut Otomasyonu (1-Tık Taslak)
-Saatlerce timeline'da elle sürükle-bırak yapmamak için Python otomasyonumuz çalıştırılır:
-```bash
-python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\lore_draft_generator.py --voice "mastered_kayit.wav" --bgm "dark_ambient.mp3" --assets-dir "assets/"
+## ADIM 7: Dogrudan Yerel GPU Final Video Render (RTX NVENC)
+CapCut icinden manuel "Disa Aktar" yapmaya gerek kalmadan, dogrudan YouTube'a yuklenmeye hazir final MP4 dosyalari yerel RTX 4070 NVENC motoruyla bolum klasorune kaydedilir:
+```powershell
+python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\render_video_engine.py --scenes-json "scenes_16x9.json" --audio "mastered_ses.mp3" --output "EP01_16x9.mp4"
 ```
-CapCut masaüstü uygulamasını açtığında tüm sahneler, seslendirme ve arka plan müziği milisaniyesi milisaniyesine dizilmiş olarak karşına çıkar. Sadece son renk ve yazı ayarını yapıp `Dışa Aktar` (Export) dersin.
+- **Sifir Pro / Sifir Filigran:** CapCut Pro uyarisi veya disari aktarma kilidi olmadan 1080p/4K H.264 NVENC MP4 uretilir.
+- **Otomatik Hareket & Gecis:** Her sahneye alternatif Ken Burns yakinlastirma/uzaklastirma ve ses ducking uygulanir.
+- **Opsiyonel CapCut Taslagi:** Yalnizca kullanici manuel kurgu talep ederse, sifir Pro efektli (`pre_applied_vip_materials: []`) ve yerel medya kopyali CapCut taslagi ek olarak uretilebilir.
 
 ---
 

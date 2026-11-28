@@ -40,15 +40,23 @@ def render_multi_scene_video(
     height = 1920 if is_shorts else 1080
     fps = 30
 
-    # Ensure valid scenes
+    # Ensure valid scenes (Pre-Render Multi-Scene Image Gate - Rule 11)
     valid_scenes = []
+    seen_images = set()
     for sc in scenes_list:
         img = sc.get("image")
-        if img and os.path.exists(img):
-            valid_scenes.append(sc)
+        if not img or not os.path.exists(img):
+            raise FileNotFoundError(f"[IMAGE GATE BLOCKED] Missing scene image before render: {img}")
+        if "placeholder" in os.path.basename(img).lower():
+            raise ValueError(f"[IMAGE GATE BLOCKED] Placeholder image detected and rejected: {img}")
+        valid_scenes.append(sc)
+        seen_images.add(os.path.abspath(img))
 
-    if not valid_scenes:
-        raise ValueError("No valid scene images found to render.")
+    if len(valid_scenes) < 2 or len(seen_images) < 2:
+        raise ValueError(
+            f"[IMAGE GATE BLOCKED] Multi-scene image generation must run BEFORE video render. "
+            f"Found only {len(seen_images)} unique image(s). Generate at least 2 unique scene images first."
+        )
 
     # Evenly distribute duration across valid scenes to match audio duration
     per_scene_dur = total_audio_dur / len(valid_scenes)
@@ -180,8 +188,7 @@ def render_multi_scene_video(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Multi-Scene Cinematic GPU Video Render Engine")
-    parser.add_argument("--scenes-json", help="Path to json list of scenes with image paths")
-    parser.add_argument("--image", help="Single image fallback")
+    parser.add_argument("--scenes-json", required=True, help="Path to json list of scenes with pre-generated unique image paths")
     parser.add_argument("--audio", required=True, help="Voiceover audio path")
     parser.add_argument("--output", required=True, help="Output MP4 path")
     parser.add_argument("--bgm", help="Optional background music path")
@@ -190,12 +197,11 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    scenes = []
-    if args.scenes_json and os.path.exists(args.scenes_json):
-        with open(args.scenes_json, "r", encoding="utf-8") as f:
-            scenes = json.load(f)
-    elif args.image:
-        scenes = [{"image": args.image, "duration": 5.0}]
+    if not os.path.exists(args.scenes_json):
+        raise FileNotFoundError(f"[IMAGE GATE BLOCKED] scenes-json not found: {args.scenes_json}")
+
+    with open(args.scenes_json, "r", encoding="utf-8") as f:
+        scenes = json.load(f)
 
     render_multi_scene_video(
         scenes_list=scenes,
