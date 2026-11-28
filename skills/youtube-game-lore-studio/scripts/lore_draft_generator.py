@@ -63,7 +63,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
     now_us = int(time.time() * 1_000_000)
 
     # Set cover image
-    if scenes and os.path.exists(scenes[0]["image"]):
+    if scenes and scenes[0].get("image") and os.path.exists(scenes[0]["image"]):
         shutil.copy2(scenes[0]["image"], os.path.join(project_dir, "draft_cover.jpg"))
 
     norm_fold_path = project_dir.replace("\\", "/")
@@ -125,7 +125,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
 
     curr_start_us = 0
     for idx, sc in enumerate(scenes):
-        img_path = sc["image"]
+        img_path = sc.get("image") or os.path.join(project_dir, "draft_cover.jpg")
         dur_us = int(sc.get("duration_seconds", 5.0) * 1_000_000)
         norm_img = img_path.replace("\\", "/")
 
