@@ -347,7 +347,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
         "id": str(uuid.uuid4()).upper(),
         "keyframe_graph_list": [],
         "keyframes": {"adjusts": [], "audios": [], "effects": [], "filters": [], "handwrites": [], "stickers": [], "texts": [], "videos": []},
-        "last_modified_platform": {"app_id": 359289, "app_source": "lv", "app_version": "9.3.0", "device_id": "game-lore-studio", "hard_disk_id": "", "mac_address": "00-00-00-00-00-00", "os": "windows", "os_version": "10.0.26100"},
+        "last_modified_platform": {"app_id": 359289, "app_source": "cc", "app_version": "9.4.0", "device_id": "56d4a1c911121b523d0594e0959280f9", "hard_disk_id": "", "mac_address": "f35a8b8c366a53de4bfc8524062c8f02", "os": "windows", "os_version": "10.0.26200"},
         "materials": {
             "ai_translates": [],
             "audio_balances": [],
@@ -390,7 +390,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
         },
         "mutable_config": None,
         "name": clean_name,
-        "new_version": "99.0.0",
+        "new_version": "185.0.0",
         "relationships": [],
         "render_index_mode": "canvas",
         "retouch_cover": None,
