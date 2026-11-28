@@ -27,11 +27,12 @@ def find_template_dir():
             return full
     return None
 
-def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm_volume=0.25):
+def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm_volume=0.25, ratio="16:9"):
     """
     scenes: list of dicts: [{"image": "/path/to/img.jpg", "duration_seconds": 6.5, "zoom_type": "in"|"out"}]
     voice_audio: path to narrator mp3/wav
     bgm_audio: path to atmospheric ambient mp3/wav
+    ratio: "16:9" or "9:16"
     """
     if not os.path.exists(CAPCUT_DRAFT_ROOT):
         os.makedirs(CAPCUT_DRAFT_ROOT, exist_ok=True)
@@ -67,6 +68,9 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
 
     norm_fold_path = project_dir.replace("\\", "/")
 
+    is_shorts = (ratio == "9:16")
+    canvas_w, canvas_h = (1080, 1920) if is_shorts else (1920, 1080)
+
     # Meta Info
     meta = {
         "cloud_draft_cover": False,
@@ -87,7 +91,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
         "draft_id": str(uuid.uuid4()).upper(),
         "draft_is_ae_produce": False,
         "draft_is_ai_packaging_used": False,
-        "draft_is_ai_shorts": False,
+        "draft_is_ai_shorts": is_shorts,
         "draft_is_ai_translate": False,
         "draft_is_article_video_draft": False,
         "draft_is_cloud_temp_draft": False,
@@ -288,7 +292,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
         })
 
     content = {
-        "canvas_config": {"height": 1080, "ratio": "16:9", "width": 1920},
+        "canvas_config": {"height": canvas_h, "ratio": ratio, "width": canvas_w},
         "color_space": 0,
         "config": {"adjust_max_index": 1, "attachment_info": [], "combination_max_index": 1, "export_range": None, "extract_audio_last_index": 1, "lyrics_recognition_id": "", "lyrics_sync": True, "lyrics_taskinfo": [], "maintrack_adsorb": True, "material_save_mode": 0, "multi_language_current": "none", "multi_language_list": [], "multi_language_main": "none", "multi_language_mode": "none", "original_sound_last_index": 1, "record_audio_last_index": 1, "sticker_max_index": 1, "subtitle_recognition_id": "", "subtitle_sync": True, "subtitle_taskinfo": [], "system_font_list": [], "video_mute": False, "zoom_info_params": None},
         "cover": None,
@@ -366,14 +370,15 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
     return project_dir
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Generate CapCut 16:9 Lore Draft")
+    parser = argparse.ArgumentParser(description="Generate CapCut 16:9 or 9:16 Lore Draft")
     parser.add_argument("--name", required=True, help="Project name")
     parser.add_argument("--scenes-json", required=True, help="Path to JSON file containing scenes list")
     parser.add_argument("--voice", default=None, help="Path to voiceover audio file")
     parser.add_argument("--bgm", default=None, help="Path to background audio file")
+    parser.add_argument("--ratio", choices=["16:9", "9:16"], default="16:9", help="Aspect ratio: 16:9 (Landscape) or 9:16 (Shorts)")
     args = parser.parse_args()
 
     with open(args.scenes_json, "r", encoding="utf-8") as f:
         scenes_data = json.load(f)
 
-    build_lore_draft(args.name, scenes_data, args.voice, args.bgm)
+    build_lore_draft(args.name, scenes_data, args.voice, args.bgm, ratio=args.ratio)
