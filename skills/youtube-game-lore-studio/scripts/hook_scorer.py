@@ -66,19 +66,40 @@ def score_hook(text):
         
     # Bedtime tone
     score += HOOK_RULES["bedtime_tone"]["weight"]
-    feedback.append("✅ Gece fısıltısı ve video essay ritmine uygun.")
+    feedback.append("Gece fısıltısı ve video essay ritmine uygun.")
     
     return score, feedback
 
+def generate_pinned_comment_prompt(topic, character_or_event):
+    """
+    Generates high-retention philosophical debate questions for the pinned comment.
+    Splits audience into two camps to drive algorithm engagement.
+    """
+    templates = [
+        f"Sizce {character_or_event}, tüm bu yaşananların ardından bir kurban mıydı, yoksa kendi felaketini bile isteye seçen bir tiran mı?",
+        f"{topic} evreninde eğer o kırılma anı yaşanmasaydı, kader değiştirilebilir miydi? Görüşlerinizi geceye bırakın.",
+        f"Bir medeniyeti kurtarmak adına milyonların ruhunu feda etmek meşru kılınabilir mi? {character_or_event}'in kararı hakkında siz ne düşünüyorsunuz?"
+    ]
+    return templates
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Gece Lore Kanca Puanlama Motoru")
+    parser = argparse.ArgumentParser(description="Gece Lore Kanca ve Sabit Yorum Puanlama Motoru")
     parser.add_argument("--hook", required=True, help="Test edilecek giriş kancası cümlesi")
+    parser.add_argument("--topic", default=None, help="Konu başlığı (Örn: Dune, Warhammer, Matrix)")
+    parser.add_argument("--character", default=None, help="Karakter veya olay (Örn: Paul Atreides, Altın Taht)")
     args = parser.parse_args()
     
     sc, fb = score_hook(args.hook)
     print("\n" + "=" * 60)
-    print("🎯 KANCA PUANI (HOOK SCORE):", f"{sc} / 100")
+    print("KANCA PUANI (HOOK SCORE):", f"{sc} / 100")
     print("=" * 60)
     for f in fb:
         print(" ", f)
-    print("=" * 60 + "\n")
+    print("=" * 60)
+
+    if args.topic and args.character:
+        print("\n--- ÖNERİLEN SABİT YORUM TARTIŞMA KANCALARI (COMMUNITY RETENTION) ---")
+        comments = generate_pinned_comment_prompt(args.topic, args.character)
+        for idx, c in enumerate(comments, 1):
+            print(f"[{idx}] {c}")
+        print("=" * 60 + "\n")

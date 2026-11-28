@@ -95,3 +95,37 @@ Videonun başlığı ile kapak resmini birlikte denetler; mobilde kırpılmayı 
 python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\title_thumb_linter.py --title "İnsanlığı Kurtaracağını Sanıyordu... | Kadim Dosya" --thumb "KİMSE KURTULAMADI"
 ```
 - **Çıktı:** 100 üzerinden paket skoru, mobilde kesilme uyarısı ve kelime tekrarı raporu.
+
+---
+
+## 7. Otomatik Ses Kısma / Ducking Mikseri (`audio_ducking_mixer.py`)
+Anlatıcı konuştuğunda arka plan ambient müziğini otomatik olarak -24 dB'e çeker; duraklama ve nefes anlarında müziği yumuşakça -16 dB'e yükseltir.
+```powershell
+python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\audio_ducking_mixer.py" `
+  --voice "raw_ses.mp3" `
+  --bgm "ambient_rain.mp3" `
+  --output "final_master_mix.mp3"
+```
+
+---
+
+## 8. Sinematik Harita & Rota Animasyonu (`render_map_route.py`)
+Parşömen harita üzerinde iki nokta arasında parlayan rota çizgisi (altın/kırmızı) çizerken kamerayı harita üzerinde sinematik olarak uçurur.
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\render_map_route.py" -- `
+  --map "harita.jpg" `
+  --output "rota_ucusu.mp4" `
+  --duration 6 `
+  --route-color gold
+```
+
+---
+
+## 9. Otomatik B-Roll İndirici (`broll_asset_downloader.py`)
+Senaryodaki atmosferik sahne kelimelerini arayarak telifsiz Pexels / Kamu Malı 4K videoları klasöre çeker.
+```powershell
+python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\broll_asset_downloader.py" `
+  --query "desert storm sand dune" `
+  --count 3 `
+  --output-dir "assets/broll"
+```
