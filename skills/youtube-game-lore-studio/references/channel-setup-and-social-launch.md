@@ -1,4 +1,4 @@
-# 2026 YouTube & Sosyal Medya SEO Kurulum Anayasası
+﻿# 2026 YouTube & Sosyal Medya SEO Kurulum Anayasası
 
 Bu referans dokümanı; yeni bir lore/belgesel kanalının sıfırdan en optimize, SEO dostu ve algoritmaya tam uyumlu şekilde kurulmasını ve doğru platformlara yayılmasını sağlar.
 
@@ -51,7 +51,7 @@ TikTok ve Instagram biyografin şu 3 satırlı formatta olmalıdır:
 
 ```text
 ⚔️ Kadim evrenlerin karanlık ve unutulmuş hikayeleri.
-🎧 Kulaklıkla dinlenebilir sinematik gece anlatıları.
-👇 15 Dakikalık Ana Bölümler YouTube'da:
+ Kulaklıkla dinlenebilir sinematik gece anlatıları.
+ 15 Dakikalık Ana Bölümler YouTube'da:
 [YouTube Kanal Linki / Bento.me Linki]
 ```

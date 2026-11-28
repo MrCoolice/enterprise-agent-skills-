@@ -1,4 +1,4 @@
-# ⛓️ Gece Lore Uçtan Uca Üretim Zinciri (The Master Pipeline)
+﻿# ⛓️ Gece Lore Uçtan Uca Üretim Zinciri (The Master Pipeline)
 
 Bu doküman, bir fikrin akla düşmesinden YouTube ve Shorts'ta yayına girmesine kadar geçen **10 adımlık operasyonel üretim zincirini** tanımlar. Her video istisnasız bu hattan geçer.
 
@@ -45,7 +45,7 @@ Kafamıza göre rastgele konu seçmiyoruz. Film, dizi, oyun ve kitap lore'u içi
    Bölüm klasörüne iddiaların dayandığı kitap/bölüm numarası, orijinal replikler ve doğrulama linkleri dökülür.
 3. **Kanon / Uyarlama / Teori Sınıflandırması:**  
    Neyin yazarın kesin gerçeği (Kanon), neyin film farkı, neyin hayran teorisi olduğu raporda netleştirilir.
-4. **🛑 KULLANICI TEYİT & ONAY NOKTASI (CHECKPOINT):**  
+4. ** KULLANICI TEYİT & ONAY NOKTASI (CHECKPOINT):**  
    Yapay zeka kanıt dosyasını kullanıcıya sunar. Kullanıcı *"Tamam, bilgiler doğru ve kanonik; senaryoya geç"* demeden Adım 3'e geçilmez. Böylece yapay zekanın kafadan uydurma yapması %100 engellenir.
 
 
@@ -54,7 +54,7 @@ Kafamıza göre rastgele konu seçmiyoruz. Film, dizi, oyun ve kitap lore'u içi
 ## ADIM 3: Senaryo Yazımı & Fonetik Telaffuz Kılavuzu
 - **Uzunluk:** 1.800 – 2.200 kelime (Net 15–18 dakika tok konuşma süresi).
 - **Dil Filtresi:** `turkish-anti-ai-skill` standartları. Mekanik yapay zeka kalıpları yasak.
-- **🔤 Fonetik Telaffuz Tablosu:** Senaryonun başına, seslendirmenin kusursuz olması için yabancı terimlerin Türkçe okunuşları eklenir (Örn: *Tzeentch -> "Zinç"*, *Kwisatz Haderach -> "Kvizat Haderak"*, *Cthulhu -> "Kutulu"*).
+- ** Fonetik Telaffuz Tablosu:** Senaryonun başına, seslendirmenin kusursuz olması için yabancı terimlerin Türkçe okunuşları eklenir (Örn: *Tzeentch -> "Zinç"*, *Kwisatz Haderach -> "Kvizat Haderak"*, *Cthulhu -> "Kutulu"*).
 - **Zaman Damgaları:** Senaryoda nerede fısıldanacak, nerede müzik yükselecek not düşülür (`[MÜZİK YAVAŞLAR - NEFES PAYI]`).
 
 ---
@@ -96,7 +96,7 @@ CapCut masaüstü uygulamasını açtığında tüm sahneler, seslendirme ve ark
 
 ## ADIM 8: Thumbnail Prompt Mimarisi & Yüksek CTR Başlık
 - **Thumbnail Felsefesi:** Sadece 2-3 güçlü odak noktası. Yüzü karanlıkta kalan bir karakter + arkada yanan bir şehir + devasa kontrast. Üzerine en fazla 2-3 kelime: *"KENDİNİ KURBAN ETTİ"* veya *"KİMSE KURTULAMADI"*.
-- **🎨 Kling / AI Thumbnail Prompt Şablonu:**
+- ** Kling / AI Thumbnail Prompt Şablonu:**
   ```text
   Dark gothic cinematic illustration, obsidian black atmosphere, dramatic golden rim lighting, hyper-detailed character face half-shrouded in shadow, grimdark aesthetic, burning ancient ruins in deep background, volumetric dust particles, 8k resolution, oil painting and cinematic concept art style, masterpiece, gloomy bedtime mood, no text, no cartoon --ar 16:9
   ```
@@ -112,7 +112,7 @@ Ana videonun içinden en vurucu 3 an seçilir:
 1. **Shorts 1 (Pazartesi 20:30 - Merak):** Girişteki kanca sahnesi (40–45 sn).
 2. **Shorts 2 (Çarşamba 20:30 - Trajedi):** En korkunç an / ihanet anı (50–55 sn).
 3. **Shorts 3 (Cumartesi 20:30 - Felsefe):** Karakterin son sözü veya anlatıcının kapanış cümlesi (30 sn).
-- **🔤 Kinetik Altyazı Şartı:** Dikey videolarda izleyicinin ilk 3 saniyede kaydırmasını (Swipe-Away) önlemek için CapCut'ın *Otomatik Altyazı (Auto-Captions)* özelliğiyle kelime kelime sarı/beyaz parlayan dinamik altyazı kullanılır.
+- ** Kinetik Altyazı Şartı:** Dikey videolarda izleyicinin ilk 3 saniyede kaydırmasını (Swipe-Away) önlemek için CapCut'ın *Otomatik Altyazı (Auto-Captions)* özelliğiyle kelime kelime sarı/beyaz parlayan dinamik altyazı kullanılır.
 - **Trafik Köprüsü:** Tüm Shorts'ların altına ana video "İlişkili Video" (Related Video) olarak bağlanarak uzun videoya trafik akıtılır.
 
 ---

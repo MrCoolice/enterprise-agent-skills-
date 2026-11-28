@@ -1,10 +1,10 @@
-# 🛠️ Gece Lore Komut ve Script Kullanım Rehberi (CLI Cheatsheet)
+﻿# ️ Gece Lore Komut ve Script Kullanım Rehberi (CLI Cheatsheet)
 
 Bu rehber, **Gece Lore** stüdyosunun yerel motorlarını (Python scriptleri) adım adım nasıl çalıştıracağını, hangi parametreleri aldığını ve çıktılarını açıklar. Tüm scriptler harici ücretli API gerektirmeden yerel makinede çalışır.
 
 ---
 
-## 📌 Hızlı Komut Özeti
+##  Hızlı Komut Özeti
 
 | Görev | Script Adı | Temel Komut Örneği |
 | :--- | :--- | :--- |

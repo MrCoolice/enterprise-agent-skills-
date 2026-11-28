@@ -1,4 +1,4 @@
-# Sinematik Görsel Cephanelik & Thumbnail Stratejisi ("VAY AMK" Standardı)
+﻿# Sinematik Görsel Cephanelik & Thumbnail Stratejisi ("VAY AMK" Standardı)
 
 Bu referans dokümanı; dinleyicinin yatakta kulaklıkla dinlerken ekrana baktığında *"Bu ne sıkıcı slayt"* demesini engelleyen, aksine **"Vay be, adamlar resmen sinematik dizi yapmış"** dedirten görsel kurgu ve kapak tasarımı kurallarını belirler.
 
@@ -13,7 +13,7 @@ Kanalın görsel estetiği tek bir kalıba veya ajanın varsayımlarına kilitle
 * **Model C (Narrative Breakdown - Alt Shift X / Jacob Geller):** %40 Orijinal Çizimler, %30 Karakter/Soy Ağaçları, %20 Resmi Sinematik Mikro-Kesitleri, %10 Alıntı Kartları.
 * **Model D (Minimalist Bedtime Sleep Lore):** %60 Yavaş Loş Ambiyans Döngüleri, %25 Ağır Parallax İllüstrasyon, %15 Loş Tipografi.
 
-### 🌌 Evrene Duyarlı Doku & B-Roll Kuralı:
+###  Evrene Duyarlı Doku & B-Roll Kuralı:
 Doku asla tek tip (sis/gren) olamaz; evrenin fiziğine göre değişir:
 - *Dune:* Çöl ısı dalgası (Heat Haze), uçuşan baharat tozu, kızıl ufuk.
 - *Matrix / Cyberpunk:* CRT scanline, dijital glitch, terminal yeşili kod yansıması.

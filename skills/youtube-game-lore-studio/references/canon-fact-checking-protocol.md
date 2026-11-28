@@ -1,4 +1,4 @@
-# 📖 Kanonik Lore Doğrulama ve Kaynakça Protokolü (Anti-Hallucination)
+﻿#  Kanonik Lore Doğrulama ve Kaynakça Protokolü (Anti-Hallucination)
 
 Lore ve video essay dünyasında dinleyiciler evrene derin tutkuyla bağlıdır. Tek bir karakterin doğum tarihini, kılıcını veya olay sırasını yanlış anlatmak veya uydurmak, yorumlarda kanalın itibarını anında sıfırlar.
 
@@ -10,11 +10,11 @@ Bu protokol, Gece Lore için yazılan her cümlenin **%100 resmi kanona (Canon)*
 
 Yazılan her senaryoda anlatılan bilgiler 3 şeffaf kategoriye ayrılır:
 
-1. **🟢 RESMİ KANON (Canon - Kesin Bilgi):**  
+1. ** RESMİ KANON (Canon - Kesin Bilgi):**  
    Orijinal yazarın romanlarında, oyun içi kodekslerde (Codex), eşya açıklamalarında (Item Descriptions) veya resmi geliştirici beyanlarında geçen tartışmasız gerçekler.
-2. **🟡 UYARLAMA FARKLILIĞI (Adaptation Variance):**  
+2. ** UYARLAMA FARKLILIĞI (Adaptation Variance):**  
    Kitap ile film/dizi arasındaki farklar. (Örn: *"Villeneuve'ün filminde Paul böyle gösterilse de, Frank Herbert'in 1965 tarihli orijinal romanında..."* şeklinde açıkça belirtilir).
-3. **🟣 HAYRAN TEORİSİ / SPEKÜLASYON (Fan Theory):**  
+3. ** HAYRAN TEORİSİ / SPEKÜLASYON (Fan Theory):**  
    Kanon tarafından doğrulanmamış ama toplulukta kabul gören felsefi teoriler. Asla kesin gerçek gibi anlatılamaz; metinde *"Karanlık arşivlerin ve hayranların fısıldadığı tekinsiz bir teoriye göre..."* ifadesiyle ayrıştırılır.
 
 ---
