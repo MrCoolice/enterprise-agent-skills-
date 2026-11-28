@@ -129,3 +129,15 @@ python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scri
   --count 3 `
   --output-dir "assets/broll"
 ```
+
+---
+
+## 10. Ses-Görsel Zaman Senkronizasyon Motoru (`sync_timeline_engine.py`)
+Kaydedilen gerçek ses dosyasının süresini (`ffprobe` ile milisaniyesine kadar) ölçer; toplanan görsel ve videoların ekranda kalma sürelerini bu ses dalgasına birebir eşitler. Ses bittiğinde videonun ve görsellerin de kusursuz bir şekilde bitmesini sağlar (Sıfır kayma / Sıfır boşluk).
+```powershell
+python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\sync_timeline_engine.py" `
+  --voice "mastered_ses.mp3" `
+  --scenes-json "scenes.json" `
+  --assets-dir "assets/" `
+  --out-synced "synced_scenes.json"
+```
