@@ -8,12 +8,20 @@ Bu referans dokümanı; dinleyicinin yatakta kulaklıkla dinlerken ekrana baktı
 
 Kanalın görsel estetiği tek bir kalıba veya ajanın varsayımlarına kilitlenemez. Her bölümün konusuna ve atmosferine göre kanal sahibi aşağıdaki 4 ekolden birini seçer veya oranları kendisi belirler:
 
-* **Model A (The Archival Investigator - LEMmiNO):** %40 Harita & UI Rekonstrüksiyonu, %30 Arşiv/Gazete Belgeleri, %20 2.5D Parallax, %10 Atmosferik Doku.
+* **Model A (The Archival Investigator - LEMmiNO):** %40 Harita & UI Rekonstrüksiyonu, %30 Arşiv/Gazete Belgeleri, %20 2.5D Parallax, %10 Evrene Duyarlı Atmosferik Doku.
 * **Model B (Dark Mythos - Melodysheep):** %50 2.5D Parallax & Konsept Çizim Drifti, %30 Atmosferik 4K B-Roll, %20 Monolitik Tipografi.
 * **Model C (Narrative Breakdown - Alt Shift X / Jacob Geller):** %40 Orijinal Çizimler, %30 Karakter/Soy Ağaçları, %20 Resmi Sinematik Mikro-Kesitleri, %10 Alıntı Kartları.
 * **Model D (Minimalist Bedtime Sleep Lore):** %60 Yavaş Loş Ambiyans Döngüleri, %25 Ağır Parallax İllüstrasyon, %15 Loş Tipografi.
 
-Kanal sahibi onay vermeden oranlar sabit kabul edilemez.
+### 🌌 Evrene Duyarlı Doku & B-Roll Kuralı:
+Doku asla tek tip (sis/gren) olamaz; evrenin fiziğine göre değişir:
+- *Dune:* Çöl ısı dalgası (Heat Haze), uçuşan baharat tozu, kızıl ufuk.
+- *Matrix / Cyberpunk:* CRT scanline, dijital glitch, terminal yeşili kod yansıması.
+- *Lovecraft:* Yağmur, soluk sis, çürüme parçacıkları, deniz fırtınası.
+- *Warhammer / Dark Souls:* Köz kıvılcımları (Embers), gotik katedral tozu, tütsü dumanı.
+- *Interstellar / Bilimkurgu:* Yıldız tozu, optik parlamalar, kara delik simülasyonları.
+
+Kanal sahibi onay vermeden oranlar ve doku türü sabit kabul edilemez.
 
 ---
 
