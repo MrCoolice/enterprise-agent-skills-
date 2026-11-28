@@ -152,6 +152,8 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
     video_segments = []
     audio_segments = []
     bgm_segments = []
+    canvases_mat = []
+    speeds_mat = []
 
     curr_start_us = 0
     for idx, sc in enumerate(scenes):
@@ -161,6 +163,29 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
 
         v_mat_id = str(uuid.uuid4()).upper()
         seg_id = str(uuid.uuid4()).upper()
+        canvas_id = str(uuid.uuid4()).upper()
+        speed_id = str(uuid.uuid4()).upper()
+
+        canvases_mat.append({
+            "album_image": "",
+            "blur": 0.0,
+            "color": "",
+            "id": canvas_id,
+            "image": "",
+            "image_id": "",
+            "image_name": "",
+            "source_platform": 0,
+            "team_id": "",
+            "type": "canvas_color"
+        })
+
+        speeds_mat.append({
+            "curve_speed": None,
+            "id": speed_id,
+            "mode": 0,
+            "speed": 1.0,
+            "type": "speed"
+        })
 
         videos_mat.append({
             "aigc_type": "none",
@@ -236,7 +261,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
             "enable_mask_stroke": False,
             "enable_smart_color_adjust": False,
             "enable_video_mask": False,
-            "extra_material_refs": [],
+            "extra_material_refs": [speed_id, canvas_id],
             "group_id": "",
             "hdr_settings": None,
             "hdr_vivid_settings": None,
@@ -387,7 +412,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
             "audio_track_indexes": [],
             "audios": audios_mat,
             "beats": [],
-            "canvases": [],
+            "canvases": canvases_mat,
             "chromas": [],
             "color_curves": [],
             "drafts": [],
@@ -406,7 +431,7 @@ def build_lore_draft(project_name, scenes, voice_audio=None, bgm_audio=None, bgm
             "shapes": [],
             "smart_crops": [],
             "sound_channel_mappings": [],
-            "speeds": [],
+            "speeds": speeds_mat,
             "stickers": [],
             "tail_leaders": [],
             "text_templates": [],
