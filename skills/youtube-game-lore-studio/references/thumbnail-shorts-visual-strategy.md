@@ -4,9 +4,22 @@ Bu referans dokümanı; dinleyicinin yatakta kulaklıkla dinlerken ekrana baktı
 
 ---
 
-## 1. Kesinlikle Yasak: Düz Resim / Slayt Gösterisi
+## 1. Görsel Estetik Ekolleri ve Seçilebilir Oranlar (Kanal Sahibi Onaylı)
 
-Tek bir resmi ekrana koyup 15 dakika bekletmek ya da dümdüz resim kaydırmak izleyiciyi anında kaçırır. Görsel katman **5 farklı cephanelikten** beslenir:
+Kanalın görsel estetiği tek bir kalıba veya ajanın varsayımlarına kilitlenemez. Her bölümün konusuna ve atmosferine göre kanal sahibi aşağıdaki 4 ekolden birini seçer veya oranları kendisi belirler:
+
+* **Model A (The Archival Investigator - LEMmiNO):** %40 Harita & UI Rekonstrüksiyonu, %30 Arşiv/Gazete Belgeleri, %20 2.5D Parallax, %10 Atmosferik Doku.
+* **Model B (Dark Mythos - Melodysheep):** %50 2.5D Parallax & Konsept Çizim Drifti, %30 Atmosferik 4K B-Roll, %20 Monolitik Tipografi.
+* **Model C (Narrative Breakdown - Alt Shift X / Jacob Geller):** %40 Orijinal Çizimler, %30 Karakter/Soy Ağaçları, %20 Resmi Sinematik Mikro-Kesitleri, %10 Alıntı Kartları.
+* **Model D (Minimalist Bedtime Sleep Lore):** %60 Yavaş Loş Ambiyans Döngüleri, %25 Ağır Parallax İllüstrasyon, %15 Loş Tipografi.
+
+Kanal sahibi onay vermeden oranlar sabit kabul edilemez.
+
+---
+
+## 2. Kesinlikle Yasak: Düz Resim / Slayt Gösterisi
+
+Tek bir resmi ekrana koyup 15 dakika bekletmek ya da dümdüz resim kaydırmak izleyiciyi anında kaçırır. Görsel katman seçilen modele göre **5 farklı cephanelikten** beslenir:
 
 ### 15 Dakikalık Videonun Görsel Katmanları:
 1. **Hareketli Oyun Sinematikleri (B-Roll):**
