@@ -17,6 +17,9 @@ Bu beceri; oyunların (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kült
 - **SEO & Trafik Hunisi:** `references/seo-growth-funnel.md` (Search-to-Browse, 1 Uzun -> 3 Dikey Kanca, Chaptering).
 - **Ritim & Akış Standardı:** `references/bedtime-lore-pacing.md` (60-75 BPM Kalp Atışı Pacing, Hipnotik Mikro-Hareket).
 - **Telif, FSEK m. 35 & Fair Use:** `references/copyright-fsek-fair-use-compliance.md` (İktibas Serbestisi, Content ID Müzik Korunması, Zorunlu Yasal Beyan).
+- **Kanonik Lore Teyit Protokolü:** `references/canon-fact-checking-protocol.md` (Sıfır halüsinasyon, kaynak kütüğü).
+- **Komut & Script Kullanım Rehberi:** `references/cli-and-scripts-cheatsheet.md` (6 Yerel Python motorunun tüm parametreleri).
+- **Uçtan Uca Üretim Hattı:** `references/master-production-pipeline.md` (10 Adımlık ana zincir).
 - **Stüdyo Ses Mühendisliği:** `audio-mastering-engineer` becerisi ve `scripts/audio_engineer_audit.py`.
 
 ---
