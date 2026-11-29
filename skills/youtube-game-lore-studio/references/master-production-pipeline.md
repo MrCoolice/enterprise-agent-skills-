@@ -81,7 +81,7 @@ python C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scrip
 ## ADIM 6: ZORUNLU GORSEL URETIM KAPISI (Videodan Once)
 > **Kritik Kural (Kural 11):** Video render motoru calistirilmadan ONCE tum sahne gorselleri uretilmis ve `assets/` klasorunde dogrulanmis olmalidir. Tek bir placeholder gorsel ile video uretimi KESINLIKLE YASAKTIR.
 
-- Her sahne icin `scenes.json` icindeki gorsel prompt kullanilarak yuksek cozunurluklu ozel AI konsept sanati uretilir (`assets/scene_01.jpg`, `scene_02.jpg`, ...).
+- Her sahne icin `scenes.json` icindeki **7 Bloklu Sinematik Prompt Standardi** (`Scene / Action / Camera / Light / Style / Duration / Sound`) kullanilarak yuksek cozunurluklu ozel AI konsept sanati uretilir (`assets/scene_01.jpg`, `scene_02.jpg`, ...). `Sound` blogu dogrudan FFmpeg foley/ambient katmanina referans olur.
 - 15 dakikalik tam bolum icin ortalama 45-60 benzersiz sahne gorseli, 30-45 saniyelik pilot/Shorts icin en az 4 benzersiz sahne gorseli uretilir.
 - Yatay 16:9 gorseller uretildikten hemen sonra her sahnenin 9:16 dikey Shorts kesimi (`scene_01_shorts.jpg`, ...) otomatik hazirlanir.
 - Tum gorseller diskte dogrulanmadan Adim 7'ye gecilmez.

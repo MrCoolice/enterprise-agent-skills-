@@ -46,6 +46,14 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
      2. **Gemini API (`GEMINI_API_KEY` / dahili gorsel motoru):** Antik parsomen haritalar, semalar ve yuksek anlamsal kompozisyon isteyen kritik sahneler.
      3. **Harici Yedek API (`fal.ai` / `Pollinations`) ve Cloudflare Workers AI:** Yalnizca hizli taslak veya acil yedek.
    - **4 Altin Sanatsal Kural:** Low-Key Chiaroscuro (karenin en az %60'i derin golge, odak noktasi sicak altin/kehribar), tek ressam dili (eskitilmis yagli boya / karanlik konsept sanati), anitsal olcek icin minik insan siluetleri ve gozu dinlendiren negatif alan (sis/bosluk).
+   - **7 Bloklu Sinematik Prompt Standardi (`scenes.json`):** Her sahne promptu su 7 yapilandirilmis blokla yazilir:
+     - `Scene:` Ortam, mekan ve atmosferik doku
+     - `Action / Focus:` Ana ozne ve sahnedeki odak hareketi
+     - `Camera:` Kadraj olcegi, lens derinligi ve kamera hareketi (16:9 / 9:16)
+     - `Light:` Isik acisi, renk sicakligi ve golge karakteri
+     - `Style:` Sabit sanatsal doku (film greni / yagli boya) + `no text, no watermarks, no logos`
+     - `Duration:` Sahne suresi (saniye)
+     - `Sound:` FFmpeg ses katmani icin ortam ve foley ipucu (diyalog/muzik haric)
 8. Sifir Pro / Sifir Ucretli Kilit Standardi:
    - Hicbir uretim adiminda CapCut Pro efekti, harici ucretli video-AI kredisi veya VIP sablon kullanilmaz. Tum hareketlendirme ve kurgu yerel RTX GPU (Blender 2.5D Paralaks + FFmpeg NVENC v2) ile sifir ek maliyetle yapilir.
 9. Dogrudan Final MP4 Ciktisi (CapCut Bagimsiz):
