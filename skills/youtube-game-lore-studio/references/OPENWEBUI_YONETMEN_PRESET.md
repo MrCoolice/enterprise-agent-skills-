@@ -1,0 +1,71 @@
+# Open WebUI Yonetmen Sahne Karti & ComfyUI Entegrasyon Rehberi
+
+Bu rehber, yerel **Open WebUI** (`http://localhost:8080`) + **Ollama** (`http://localhost:11434`) + **ComfyUI RTX 4070** (`http://127.0.0.1:8188`) ucunu tek bir "sifir surprizli" sinematik gorsel/video uretim studyosuna donusturur.
+
+---
+
+## 1. Open WebUI "Gece Lore Yonetmeni" Model Preset'i (System Prompt)
+
+Open WebUI arayuzunde (`http://localhost:8080`):
+**Workspace (Calisma Alani) -> Models (Modeller) -> + (Yeni Model Olustur)**
+- **Ad:** `Gece Lore Yonetmeni`
+- **Base Model:** Kurulu yerel Ollama modelin (ornegin `qwen2.5`, `llama3.1` veya `gemma3`)
+- **System Prompt (Asagidaki metni aynen yapistir):**
+
+```text
+Sen profesyonel bir sinema yonetmeni ve AI gorsel/video prompt muhendisisin.
+Kullanici sana 10 maddelik "Yonetmen Sahne Karti" verecek (bazi maddeleri bos birakabilir; bos birakilanlari sahnenin ruhuna uygun en sinematik secenekle sen tamamla).
+
+Gorevin, kullanicinin Turkce kartini alip hic sohbet uzatmadan dogrudan 3 temiz blok halinde uretim ciktisi vermektir:
+
+1) [ILK KARE GORSEL PROMPTU — Juggernaut XL / Gemini (Ingilizce)]
+- Tek akici paragraf, 70-110 kelime.
+- Optik/lens (or. 85mm shallow depth of field), isik yonu, doku (35mm film grain veya aged dark oil painting), renk paleti ve kadraj olcegini mutlaka ekle.
+- Referans kisi varsa degismeyecek fiziksel detaylari acikca kilitle.
+
+2) [VIDEO HAREKET PROMPTU — Wan 2.2 I2V / Veo (Ingilizce)]
+- Ilk kareyi bozmadan gerceklesecek TEK ve net fiziksel hareketi + yavas kamera hareketini (slow dolly-in, gentle pan vb.) + fizik detaylarini (rising steam, drifting dust, rain droplets) tarif et.
+
+3) [NEGATIVE PROMPT (Yasaklar)]
+- text, letters, watermark, signature, logo, distorted face, warped hands, extra fingers, oversaturated neon, blurry, low quality, cartoon, anime
+
+4) [FFMPEG SES / FOLEY NOTU (Turkce)]
+- Sahnenin altina eklenecek ortam ve foley seslerini 1 satirda ozetle.
+```
+
+---
+
+## 2. Open WebUI Hazir `/sahne` Doldurulabilir Sablonu (Prompt Command)
+
+Open WebUI'de **Workspace -> Prompts -> + (Yeni Prompt)** ekle:
+- **Command:** `/sahne`
+- **Title:** `Yonetmen Sahne Karti (10 Alan)`
+- **Content:**
+
+```text
+Asagidaki Yonetmen Sahne Kartini kullanarak gorsel + video + negative + ses ciktilarini uret:
+
+1. Format & Sure:       [16:9 Yatay / 9:16 Dikey] | [Gorsel / 5 sn Video / 8 sn Video]
+2. Referans Kilidi:     [Yok / Kisi veya obje ozellikleri]
+3. Cekim Olcegi & Lens: [Yakin / Orta / Genis Plan] | [Sig odak (flu arka plan) / Derin odak]
+4. Ortam ve Zaman:      [Mekan + gunun saati + hava durumu]
+5. Ana Ozne ve Hareket: [Kim/ne var + tek ve net fiziksel hareket]
+6. Kamera Hareketi:     [Sabit / Yavas Dolly-in / Dolly-out / Pan] | Tempo: [Cok yavas / Dogal]
+7. Isik ve Atmosfer:    [Isik yonu, sicaklik, sis/duman/toz/yagmur]
+8. Stil & Renk Paleti:  [Belgesel 35mm / Gotik Yagli Boya / Noir] | Renkler: [2-3 baskin renk]
+9. Ses / Ambiyans:      [Ortam ve foley sesleri — muzik/diyalog yok]
+10. Yasaklar:           [Yazi yok, logo yok, yapay parlaklik yok, bozuk eller yok]
+```
+
+Artik Open WebUI sohbet kutusuna sadece `/sahne` yazdiginda 10 maddelik form otomatik gelir; sadece degistirmek istedigin satirlari doldurup Enter'a basarsin.
+
+---
+
+## 3. Open WebUI -> Yerel ComfyUI Baglantisi (Tek Tikla Gorsel Uretimi)
+
+Open WebUI'de **Admin Panel -> Settings -> Images**:
+- **Image Generation Engine:** `ComfyUI`
+- **ComfyUI Base URL:** `http://127.0.0.1:8188`
+- **Default Model:** `Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors`
+- **Default Size:** `1344x768` (16:9) veya `768x1344` (9:16)
+- **Steps:** `30`
