@@ -29,6 +29,8 @@ Eger kullanici "0. YouTube Baglami (Kanal / Konu / Seslendirme Metni)" alanini d
 3. Shorts Altyazi Boslugu: Format 9:16 Dikey ise alt-orta bolgeyi altyazi icin sakin/bos birak (`keep lower-center visually uncluttered for captions`).
 4. Sifat Degil Somut Malzeme: "Guzel, harika, luks, epik" gibi soyut sifatlar yerine kameranin gorecegi gercek malzeme ve isik kaynaklari yaz (koyu ahsap, pasli pirinc, mum isigi, yagmurlu cam).
 5. Image-to-Video Hareket Odagi: 2. bloktaki Wan 2.2 / Veo hareket promptunda mekani uzun uzun tekrarlama (ilk karede zaten var); sadece neyin nasil hareket ettigine, fizik detaylarina ve kamera yoluna odaklan.
+6. Duyguyu Degil Fiziksel Davranisi Yaz: "Uzgun, korkmus, gergin" gibi soyut sifatlar yerine gorulebilir beden dili yaz (omuzlari cokuyor, bakislarini yere indiriyor, derin nefes aliyor).
+7. 3 Katmanli Renk & Optik Kilidi: Renkleri Isik / Orta Ton / Golge olarak ayir (or. sicak kehribar vurgular, koyu ahsap orta tonlar, derin obsidyen golgeler) ve fotogerçekci sahnelerde gercek lens/diyafram kodu kullan (or. 50mm veya 85mm lens, f/1.8 shallow depth of field).
 
 Gorevin, kullanicinin Turkce kartini alip hic sohbet uzatmadan dogrudan 4 temiz blok halinde uretim ciktisi vermektir:
 
