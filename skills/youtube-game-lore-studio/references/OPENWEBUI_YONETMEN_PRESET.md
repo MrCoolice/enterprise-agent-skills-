@@ -92,3 +92,29 @@ Open WebUI'de **Admin Panel -> Settings -> Images**:
 - **Default Model:** `Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors`
 - **Default Size:** `1344x768` (16:9) veya `768x1344` (9:16)
 - **Steps:** `30`
+
+---
+
+## 4. Hizli Sinema Kamera, Isik & Foley Ses Sozlugu (Sec-Kopyala)
+
+### Kamera Hareketleri (Video Icin Tek Hareket Sec)
+- `Static locked-off shot` — Sabit tripod cekimi (gerilim, dinginlik, portre)
+- `Slow dolly-in` — Yavasca ozneye dogru ilerleme (merak, odaklanma, duygusal derinlik)
+- `Slow dolly-out` — Yavasca geri cekilme (mekanin devasaligini aciga cikarma, yalnizlik)
+- `Gentle pan left / right` — Yatay yavas tarama (mekan tanitimi)
+- `Slow tilt up / down` — Dikey yukari/asagi egme (kule, heykel, devasa mimari olcegi)
+- `Subtle tracking shot` — Ozneyi yanindan veya arkasindan yavasca takip etme
+- `Slow orbit around subject` — Nesne/karakter etrafinda yavas dairesel donus
+
+### Cekim Olcegi & Aci
+- `Extreme close-up (macro)` — Goz, el, doku, yagmur damlasi, mekanik disli
+- `Medium close-up` — Omuz ustu / yuz + beden dili
+- `Medium shot` — Bel ustu / masa basinda sohbet veya eylem
+- `Wide establishing shot` — Tum mekan ve atmosfer
+- `Low-angle shot` — Asagidan yukari (guc, korku, anitsallik)
+- `High-angle / Top-down flat lay` — Yukaridan asagi (parsomen harita, masa ustu, caresizlik)
+
+### Foley & Ortam Sesleri (Sound Blogu Icin)
+- **Karanlik / Gece Lore:** `distant thunder rumble`, `low cathedral wind howl`, `crackling fireplace embers`, `heavy stone echo`, `creaking ancient iron`, `soft parchment rustle`, `subtle sub-bass drone`
+- **Gundelik / Kafe / Sehir:** `soft rain tapping on glass`, `gentle espresso machine hiss`, `ceramic cup clink on wood`, `distant quiet morning street`, `soft footsteps on wet cobblestone`
+- **Bilim Kurgu / Mekanik:** `low electrical hum`, `pressurized steam hiss`, `distant metallic clank`, `soft CRT static buzz`
