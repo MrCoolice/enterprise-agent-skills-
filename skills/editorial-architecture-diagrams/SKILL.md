@@ -6,7 +6,7 @@ description: >
 
 # 📐 Editoryal Teknik Mimari Diyagram & SVG/HTML Tasarım Becerisi
 
-Bu beceri; **cathrynlavery/diagram-design**, **marola-dev/marola** (saf SVG geometri mühendisliği), **JOHNadonis** (siber koyu tema) ve **konraddzbik / tt-a1i/archify** (tek-dosya interaktif HTML) standartlarını **OPNsense 2026 Kitap Projesi**, **`secops-domain.example.com`** ve **GölgeSiber Veri Merkezi** şemaları için birleştirir.
+Bu beceri; **cathrynlavery/diagram-design**, **marola-dev/marola** (saf SVG geometri mühendisliği), **JOHNadonis** (siber koyu tema) ve **konraddzbik / tt-a1i/archify** (tek-dosya interaktif HTML) standartlarını **OPNsense 2026 Kitap Projesi**, **`golgesiber.com`** ve **GölgeSiber Veri Merkezi** şemaları için birleştirir.
 
 > **Kapsam Sınırı:** Bu beceri **statik yayın/matbaa kalitesi (`.svg` + `.png`) ve tek-dosya interaktif HTML teknik diyagramları** içindir. Hareketli video/Reels/3D harita animasyonu için `video-director-engine`, OPNsense `config.xml` güvenlik denetimi için `opnsense-proxmox-secops` kullanılır.
 
@@ -30,7 +30,7 @@ Bu beceri; **cathrynlavery/diagram-design**, **marola-dev/marola** (saf SVG geom
 * **Çift Çıktı & Adlandırma Disiplini:** `OPNsense_2026_Kitap_Projesi/images/diagrams/` altında her figür için kaynak **`.svg`** + yüksek DPI (min `2x` / `1600px+` genişlik) **`.png`** çifti (`diyagram_X_Y_*.svg/png` veya `sekil_X_Y_*.svg/png`) üretilir.
 * **Siyah-Beyaz Okunabilirlik:** Renk körlüğü veya siyah-beyaz baskıda bile akış bozulmasın diye kritik ayrımlarda kesikli çizgi (`stroke-dasharray`), farklı ok ucu ve açık etiket (`[WAN]`, `[VLAN 10]`) kullanılır.
 
-### Mod B: GölgeSiber Web / NOC Koyu Modu (`secops-domain.example.com` & Veri Merkezi)
+### Mod B: GölgeSiber Web / NOC Koyu Modu (`golgesiber.com` & Veri Merkezi)
 * **Zemin & Tipografi:** `Slate-950` (`#020617`) zemin + opsiyonel ince `40px` teknik ızgara (`rgba(148,163,184,0.08)`), teknik kod/IP/port değerlerinde `JetBrains Mono` / monospace, başlıklarda temiz sans-serif (`Inter` / `Segoe UI`).
 * **Semantik Renk Kodlaması:**
   - `WAN / İnternet / Saldırı Yüzeyi`: Mercan / Kırmızı (`#F43F5E`)

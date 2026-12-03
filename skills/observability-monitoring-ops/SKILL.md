@@ -1,7 +1,6 @@
 ---
 name: observability-monitoring-ops
-description: >
-  Observability, Uptime Kuma (CT 110) monitors, GoAccess, AdGuard telemetry, Grafana/Prometheus dashboards, TBW log budgets, and incident postmortems (RCA).
+description: "Monitors observability with Uptime Kuma, GoAccess, AdGuard telemetry, Grafana/Prometheus, TBW log budgets, and RCA incident."
 ---
 
 # 📡 Gözlemlenebilirlik, İzleme Panelleri, Metrik & Postmortem Becerisi
@@ -29,7 +28,7 @@ Bu beceri; **prometheus/prometheus-mcp** yerleşik runbook'ları, resmi **grafan
      - `PBS Gece Uykusu`: `19:15 – 09:55` (`VM 102`)
      - `OnlyOffice Gece Uykusu`: `00:00 – 08:30` (`CT 100`)
    - **Kritik İzleme Kapsamı:** Dış web siteleri (HTTP 200 + **SSL 14 gün kala uyarı**), `Nextcloud`, `NPM/NPMplus`, `OPNsense Gateway`, `PBS`, `AdGuard DNS Port 53` ve `booking-whatsapp-bot` `/health` ucu.
-2. **NPMplus GoAccess (`https://10.10.10.120:91`):** Gerçek zamanlı HTTP 4xx/5xx sıçramaları, bot taramaları ve bant genişliği anomalileri.
+2. **NPMplus GoAccess (`https://10.20.20.120:91`):** Gerçek zamanlı HTTP 4xx/5xx sıçramaları, bot taramaları ve bant genişliği anomalileri.
 3. **AdGuard Home (`CT 109` — `10.40.40.109`):** DNS gecikmesi, engelleme oranı ve iç ağda anormal sorgu atan (compromised/noisy) istemci tespiti.
 4. **Proxmox / ZFS / Host Nöbetçileri:** `daily-health-check.sh`, `ZED`, `OOM-Killer`, `CPU >= 75°C`, `CrowdSec 21:00`.
 

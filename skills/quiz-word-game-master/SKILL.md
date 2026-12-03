@@ -1,7 +1,6 @@
 ---
 name: quiz-word-game-master
-description: >
-  Web & mobile game engineering for GolGeSiber Quiz/Trivia, Turkish word games, memory puzzles, and 2D Canvas games. Use for browser games, game mechanics, and retention loops.
+description: "Web & mobile game engineering for GolGeSiber Quiz/Trivia, Turkish word games, memory puzzles, and 2D Canvas games."
 ---
 
 # 🎮 GölgeSiber Game Studio Master (Evrensel Web & Mobil Oyun Mimarı)

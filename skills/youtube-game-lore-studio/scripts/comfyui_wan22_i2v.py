@@ -204,15 +204,25 @@ def main():
         frame_files = []
         while time.time() - t0 < 1200:
             time.sleep(3.0)
-            with urllib.request.urlopen(f"{base_url}/history/{prompt_id}", timeout=15) as resp:
-                hist = json.loads(resp.read().decode("utf-8"))
+            try:
+                with urllib.request.urlopen(f"{base_url}/history/{prompt_id}", timeout=15) as resp:
+                    hist = json.loads(resp.read().decode("utf-8"))
+            except Exception:
+                continue
+
             if prompt_id in hist:
+                status_info = hist[prompt_id].get("status", {})
+                if status_info.get("status_str") == "error":
+                    messages = status_info.get("messages", [])
+                    raise RuntimeError(f"ComfyUI prompt execution failed: {messages}")
+
                 outputs = hist[prompt_id].get("outputs", {})
                 for node_out in outputs.values():
                     for im in node_out.get("images", []):
                         sub = im.get("subfolder", "")
                         frame_files.append(os.path.join(comfy_output, sub, im["filename"]))
-                break
+                if frame_files:
+                    break
 
         if not frame_files:
             raise RuntimeError(f"Wan 2.2 I2V finished without frames (elapsed {time.time() - t0:.1f}s)")
@@ -223,6 +233,8 @@ def main():
             for ff in frame_files:
                 lf.write(f"file '{ff.replace(chr(92), '/')}'\n")
                 lf.write(f"duration {1.0 / args.fps:.6f}\n")
+            if frame_files:
+                lf.write(f"file '{frame_files[-1].replace(chr(92), '/')}'\n")
 
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         subprocess.run(

@@ -105,7 +105,7 @@ Asistan müzik analizi, zevk modelleme ve öneri üretirken şu 3 kademeli hiyer
 
 ## 7. Master Kaynak & Kalıcı Silme Kuralı (Single Source of Truth)
 
-1. **Mutlak Ana Merkez:** `C:\Users\devops-engineer\Nextcloud\Music` kütüphanenin tek ve resmi kaynak dizinidir (Single Source of Truth).
+1. **Mutlak Ana Merkez:** `C:\Users\MrCoolice\Nextcloud\Music` kütüphanenin tek ve resmi kaynak dizinidir (Single Source of Truth).
 2. **Kalıcı Silme İlkesi (No Zombie Files):** Kullanıcı `Nextcloud\Music` klasöründen bir şarkıyı sildiğinde, o şarkı kalıcı olarak silinmiş kabul edilir. Hiçbir otonom işlem silinen parçaları asla tekrar indiremez veya geri getiremez.
 3. **USB Ayna Silme (True Mirror Sync):** `/music-sync` veya `sync_usb.py` çalıştırıldığında, kaynakta silinmiş olan tüm dosyalar USB bellekten de otomatik olarak kaldırılır (`orphan cleanup`).
 4. **Onaysız İndirme Yasağı:** Ajan, kullanıcı açıkça isim/bağlantı verip *"ekle"* demedikçe kendi inisiyatifiyle hiçbir yeni parça indiremez.

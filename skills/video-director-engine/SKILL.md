@@ -48,10 +48,10 @@ Bu beceri; **GölgeSiber**, **Dalaman Airport Suites** ve **Oyun Projeleri** iç
 
 ### C. 2-4 Kelimelik Akıllı Altyazı Bölme (Micro-Pagination / Chunking)
 * Cümleler `createTikTokStyleCaptions` mantığıyla parçalanır:
-  * ❌ *Hatalı:* `"Doğrudan rezervasyon ve transfer: hotel-suites.example.com"` (Tek satırda 1300px olur, başı sonu kesilir!)
+  * ❌ *Hatalı:* `"Doğrudan rezervasyon ve transfer: dalamanairportsuites.com"` (Tek satırda 1300px olur, başı sonu kesilir!)
   * ✅ *Doğru (3 Aşamalı Akış):*
     * 1. Kare: `Doğrudan Rezervasyon:` (2 kelime)
-    * 2. Kare: `hotel-suites.example.com` (Tekil odak)
+    * 2. Kare: `dalamanairportsuites.com` (Tekil odak)
 
 ### D. 3D Uzamsal Yaylanma Fiziği (Spatial Spring Physics)
 * **3D Giriş (Perspective Tilt):** Kart sahneye inerken hafif 3D derinlikle gelir:
@@ -83,7 +83,7 @@ Bu beceri; **GölgeSiber**, **Dalaman Airport Suites** ve **Oyun Projeleri** iç
 
 ### H. Seçmeli Arka Plan Müziği & Konuşma Korumalı Miksaj (Ducking)
 * **Seçmeli (Opt-In):** Her video prodüksiyonunda kullanıcıya arka plan müziği isteyip istemediğini seçmeli olarak sun (istemezse temiz dış ses + SFX ile devam edilir).
-* **Yerel Müzik Kütüphanesi:** `C:\Users\devops-engineer\Nextcloud\Music\` (veya `C:\Users\devops-engineer\Music\`) altındaki tematik klasörlerden türe uygun enstrümantal/düşük vokalli parça seçilebilir:
+* **Yerel Müzik Kütüphanesi:** `C:\Users\MrCoolice\Nextcloud\Music\` (veya `C:\Users\MrCoolice\Music\`) altındaki tematik klasörlerden türe uygun enstrümantal/düşük vokalli parça seçilebilir:
   * *Karanlık Belgesel / Dram:* `02_DARK_MELANCHOLY`, `09_FILM_OYUN_SOUNDTRACK`
   * *Siber Güvenlik / Hacker / Tech:* `12_CYBERPUNK_DARK_TECHNO`, `11_SYNTHWAVE_OUTRUN`
   * *Otel / Lifestyle / Sakin:* `04_SOFT_CHILL` | *Epik Tanıtım:* `03_EPIC_FANTASY`

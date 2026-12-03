@@ -1,7 +1,6 @@
 ---
 name: whatsapp-bot-gateway-ops
-description: >
-  Dual-mode WhatsApp bot gateway engineering for booking-whatsapp-bot (CT 116, FastAPI) via Adapter: Mode A (Baileys) and Mode B (Meta Cloud API).
+description: "Dual-mode WhatsApp bot gateway for booking-whatsapp-bot using Baileys and Meta Cloud API."
 ---
 
 # 💬 WhatsApp Bot Gateway & Resmi Meta Cloud API Mühendislik Becerisi
@@ -34,8 +33,8 @@ Kişisel numara üzerinden çalışan `booking-whatsapp-bot` gateway'inde en bü
 3. **E2EE / `Bad MAC` & Oturum Kalıcılığı (`store/auth/`):**
    - Oturum kimlik dizini yalnızca kalıcı yerel diskte (`chmod 600`) tutulur; container restart'ında silinmez.
    - `Bad MAC` / şifreleme senkron bozulmasında tüm oturumu körlemesine silmeden önce yalnızca bozuk peer session kaydını temizle veya kontrollü yeniden eşleştir.
-4. **Sessiz Ölüm Önleme (`@your_noc_alert_bot` Alarmı):**
-   - Gateway `loggedOut`, `401` veya 5 ardışık reconnect hatasına düştüğünde Telegram (`@your_noc_alert_bot`) üzerinden anlık uyarı fırlat (`Uptime Kuma` `/health` ucuyla birlikte izle).
+4. **Sessiz Ölüm Önleme (`@d8el_bot` Alarmı):**
+   - Gateway `loggedOut`, `401` veya 5 ardışık reconnect hatasına düştüğünde Telegram (`@d8el_bot`) üzerinden anlık uyarı fırlat (`Uptime Kuma` `/health` ucuyla birlikte izle).
 
 ---
 

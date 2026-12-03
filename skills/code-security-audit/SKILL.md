@@ -1,7 +1,6 @@
 ---
 name: code-security-audit
-description: >
-  Adversarial 6-phase source-code security audit and vulnerability hunting (confirmed/rejected) for Next.js, FastAPI, PHP, and Python codebases.
+description: "Conducts 6-phase source-code security audit and vulnerability hunting for Next.js, FastAPI, PHP, and Python codebases."
 ---
 
 # 🔬 Kaynak Kod Güvenlik Denetimi (Adversarial Code Audit — Cloudflare Metodolojisi)

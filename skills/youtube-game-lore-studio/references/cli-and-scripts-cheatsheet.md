@@ -141,3 +141,21 @@ python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scri
   --assets-dir "assets/" `
   --out-synced "synced_scenes.json"
 ```
+
+---
+
+## 11. Çoklu Türkçe TTS Seslendirme Motoru (`tts_narrator_engine.py`)
+3 farklı seslendirme motorunu (Yerel RTX 4070 Chatterbox Multilingual `tr`, Google Gemini 3.8 Flash TTS ve Microsoft Edge Neural TTS) tek arayüzde çalıştırır ve `--master` bayrağıyla doğrudan `-14.0 LUFS / -1.5 dBTP` Gece Lore yayın standardında ses çıkarır.
+```powershell
+# 1) Yerel RTX 4070 Chatterbox Multilingual (MIT Lisansli, %100 Ucretsiz & Sinirsiz):
+& "C:\Projects\tts-engine-venv\Scripts\python.exe" "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\tts_narrator_engine.py" `
+  --engine chatterbox --script "SENARYO.md" --output "mastered_ses.mp3" --master
+
+# 2) Google Gemini 3.8 Flash TTS (Charon / Enceladus / Kore):
+& "C:\Projects\tts-engine-venv\Scripts\python.exe" "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\tts_narrator_engine.py" `
+  --engine gemini --voice Charon --script "SENARYO.md" --output "mastered_ses.mp3" --master
+
+# 3) Microsoft Edge Neural TTS (Aninda & Sifir Maliyet):
+& "C:\Projects\tts-engine-venv\Scripts\python.exe" "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\tts_narrator_engine.py" `
+  --engine edge --voice male --script "SENARYO.md" --output "mastered_ses.mp3" --master
+```

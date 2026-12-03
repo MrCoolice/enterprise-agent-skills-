@@ -89,7 +89,7 @@ Every finished character short film MUST pass this 4-point broadcast polish gate
 2. **Voice, Optional Background Music & Sound Design:**
    - Draft/Zero-Cost Voice: `msedge-tts` (`tr-TR-AhmetNeural` / `tr-TR-EmelNeural`).
    - Final Flagship Voice & SFX: **ElevenLabs MCP** (`eleven_v4`/`eleven_multilingual_v2` + `sound-effects` for footsteps, keyboard clatter, phone ring, alarm, bass drops; keep SFX `-18` to `-24 dB` under voice).
-   - **Optional Background Music (`Nextcloud\Music`):** Always offer optional background music from `C:\Users\devops-engineer\Nextcloud\Music\` (e.g., `02_DARK_MELANCHOLY`, `09_FILM_OYUN_SOUNDTRACK`, `12_CYBERPUNK_DARK_TECHNO`, `11_SYNTHWAVE_OUTRUN`, `04_SOFT_CHILL`). Mix strictly at **`-20` to `-24 dB`** under voice with FFmpeg `sidechaincompress` ducking + `1.5 kHz` vocal-clarity EQ dip (`-4 dB`) so narration is never masked (and note copyright if using commercial tracks on public YouTube/Reels).
+   - **Optional Background Music (`Nextcloud\Music`):** Always offer optional background music from `C:\Users\MrCoolice\Nextcloud\Music\` (e.g., `02_DARK_MELANCHOLY`, `09_FILM_OYUN_SOUNDTRACK`, `12_CYBERPUNK_DARK_TECHNO`, `11_SYNTHWAVE_OUTRUN`, `04_SOFT_CHILL`). Mix strictly at **`-20` to `-24 dB`** under voice with FFmpeg `sidechaincompress` ducking + `1.5 kHz` vocal-clarity EQ dip (`-4 dB`) so narration is never masked (and note copyright if using commercial tracks on public YouTube/Reels).
 3. **Instagram / Shorts Safe Zone & Loudness:**
    - Resolution: `1080×1920` (`9:16`, `30 FPS`, H.264 `yuv420p`, `+faststart`).
    - Subtitles/HUD strictly inside Safe Zone (`Y: 240–320` top badge, `Y: 1350–1520` bottom kinetic captions — never covered by Reels UI!).

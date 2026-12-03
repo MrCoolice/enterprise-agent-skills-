@@ -1,12 +1,12 @@
 ---
 name: telegram-bot-alerting-ops
 description: >
-  Telegram bot engineering, NOC alerting, and interactive operations for @your_noc_alert_bot (pve-interactive-bot.py, watchers) and staff alerts.
+  Telegram bot engineering, NOC alerting, and interactive operations for @d8el_bot (pve-interactive-bot.py, watchers) and staff alerts.
 ---
 
 # 🤖 Telegram Bot Mühendisliği & NOC Alarm Operasyon Becerisi
 
-Bu beceri; **nyxandro/telegram-bot-development-skill**, **serejaris/telegram-skills** (ham HTTP Bot API) ve **howardpen9** kalıplarını **GölgeSiber Veri Merkezi (`@your_noc_alert_bot` + 7 nöbetçi betik)** ve **Dalaman Suites iç operasyon ekibi bildirimleri** için birleştirir.
+Bu beceri; **nyxandro/telegram-bot-development-skill**, **serejaris/telegram-skills** (ham HTTP Bot API) ve **howardpen9** kalıplarını **GölgeSiber Veri Merkezi (`@d8el_bot` + 7 nöbetçi betik)** ve **Dalaman Suites iç operasyon ekibi bildirimleri** için birleştirir.
 
 > **Kapsam Sınırı:** Bu beceri **Telegram Bot API geliştirme (Python/Bash ham HTTP), iki yönlü komuta güvenliği, alarm yorgunluğunu önleme ve bildirim hatları** içindir. WhatsApp/Meta Cloud API için `whatsapp-bot-gateway-ops`, Proxmox/ZFS/PBS operasyonları için `proxmox-ve-ops`, canlı ağ arızası için `homelab-network-troubleshoot` kullanılır.
 

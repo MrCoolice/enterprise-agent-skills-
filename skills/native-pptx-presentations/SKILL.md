@@ -1,7 +1,6 @@
 ---
 name: native-pptx-presentations
-description: >
-  Native editable PowerPoint (.pptx) slide deck studio using python-pptx / PptxGenJS. Converts Markdown/PDF/DOCX into real PowerPoint shapes, tables, and speaker notes.
+description: "Native editable PowerPoint (.pptx) studio with python-pptx/PptxGenJS, converting Markdown/PDF/DOCX to shapes, tables, and."
 ---
 
 # 📊 Native PowerPoint (.pptx) Sunum & Eğitim Destesi Stüdyosu (`ppt-master`)

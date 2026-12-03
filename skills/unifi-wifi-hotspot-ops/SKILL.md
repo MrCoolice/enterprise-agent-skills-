@@ -25,7 +25,7 @@ Bu beceri; **t3chnaztea/unifi-skills**, **Servosity/msp-skills (`unifi-network`)
 
 ## 🧭 1. GölgeSiber Çift Şube UniFi Mimarisi
 
-- **Merkez Controller:** `LXC 107 (unifi-os-server)` — `10.10.10.107/24` (VLAN 10 MGMT), Web UI: `https://10.10.10.107:11443` / `https://unifi.secops-domain.example.com` (NPM/NPMplus reverse proxy + AdGuard Split-DNS).
+- **Merkez Controller:** `LXC 107 (unifi-os-server)` — `10.10.10.107/24` (VLAN 10 MGMT), Web UI: `https://10.10.10.107:11443` / `https://unifi.golgesiber.com` (NPM/NPMplus reverse proxy + AdGuard Split-DNS).
 - **Şube 1 — Fethiye Data Center:** `UniFi U6-Pro AP` (`10.50.50.135`, VLAN 50 WIFI) → `Netgear GSS108E` Trunk → `vmbr2` → `OPNsense VM 101` (L3 Inform TCP `8080` kuralı).
 - **Şube 2 — Dalaman (`Dalaman_Airport_Suites`):** Yerinde sunucu yok; tek `UniFi U6+` AP doğrudan internet üzerinden Fethiye merkeze L3 Inform ile bağlanır.
 
@@ -37,15 +37,15 @@ Bu beceri; **t3chnaztea/unifi-skills**, **Servosity/msp-skills (`unifi-network`)
 1. **Merkez Ön Koşulu:** OPNsense WAN'da yalnızca gerekli `TCP 8080` (mümkünse Dalaman kaynak IP / DDNS alias'ıyla kısıtlı) yönlendirmesi `10.10.10.107:8080` hedefine açık olmalıdır.
 2. **AP Tarafı (`ssh ubnt@<AP-IP>`):**
    - Durum sorgula: `info` (Status: `Connected` mı, `Server Reject` mi, `Timeout` mu?)
-   - L3 bağla: `set-inform http://unifi.secops-domain.example.com:8080/inform` (yerel Fethiye ağı için `http://10.10.10.107:8080/inform`).
+   - L3 bağla: `set-inform http://unifi.golgesiber.com:8080/inform` (yerel Fethiye ağı için `http://10.10.10.107:8080/inform`).
    - *İpucu:* Adoption sırasında komutun ilk `Adopt` tıklamasından sonra bir kez daha gönderilmesi gerekebilir; ardından Controller'da `Settings -> System -> Advanced -> Inform Host` ayarının tutarlı olduğunu doğrula.
 
-### B. 5651 Uyumlu External Captive Portal (`portal.hotel-suites.example.com`)
+### B. 5651 Uyumlu External Captive Portal (`portal.dalamanairportsuites.com`)
 1. **SSID Kurulumu:** `Dalaman_Airport_Suites` sitesi altında `Open` + `Guest Hotspot (External Portal Server)` + **Client Device Isolation** (misafirler birbirini göremesin) aktif olmalıdır.
-2. **Pre-Authorization Allowances (Ön İzinler):** Yalnızca portal sunucusu (`portal.hotel-suites.example.com`), gerekli DNS/NTP ve (gerekliyse) SMS/kimlik doğrulama uç noktalarına erişim ver; geniş internet erişimini `Authorize Guest` gelene kadar kapalı tut.
+2. **Pre-Authorization Allowances (Ön İzinler):** Yalnızca portal sunucusu (`portal.dalamanairportsuites.com`), gerekli DNS/NTP ve (gerekliyse) SMS/kimlik doğrulama uç noktalarına erişim ver; geniş internet erişimini `Authorize Guest` gelene kadar kapalı tut.
 3. **Kimlik & 5651 Kriptografik Log Bütünlüğü:**
    - Yerli misafir: MERNIS TC doğrulama; yabancı turist: SMS OTP.
-   - Doğrulama sonrası `IP, MAC, Tarih/Saat, Süre` kaydı 5651 zaman damgalı kasaya (Nextcloud/PBS) yazıldıktan sonra UniFi API üzerinden `Authorize Guest` (örn. 24 saat, hız limiti uygulanmış) tetiklenir; yetki sonrası `hotel-suites.example.com` karşılama sayfasına yönlendirilir.
+   - Doğrulama sonrası `IP, MAC, Tarih/Saat, Süre` kaydı 5651 zaman damgalı kasaya (Nextcloud/PBS) yazıldıktan sonra UniFi API üzerinden `Authorize Guest` (örn. 24 saat, hız limiti uygulanmış) tetiklenir; yetki sonrası `dalamanairportsuites.com` karşılama sayfasına yönlendirilir.
 
 ---
 

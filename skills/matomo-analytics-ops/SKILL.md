@@ -1,12 +1,11 @@
 ---
 name: matomo-analytics-ops
-description: >
-  Self-hosted Matomo analytics (CT 114) Reporting API queries, JS tracking, and KVKK privacy audits for GolGeSiber, Dalaman Airport Suites, and GolgeKitabevi.
+description: "Handles Matomo analytics reporting, JS tracking, and KVKK audits for GolGeSiber, Dalaman Airport Suites, and GolgeKitabevi."
 ---
 
 # 📊 Matomo Analytics & Veri İstihbaratı Uzman Becerisi
 
-Bu beceri; **AgriciDaniel/claude-seo (`seo-matomo`)** ve **enuno/claude-command-and-control (`matomo-api`)** standartlarını **GölgeSiber self-hosted Matomo (`LXC 114` — `https://matomo.secops-domain.example.com`)** altyapısına özel olarak birleştirir.
+Bu beceri; **AgriciDaniel/claude-seo (`seo-matomo`)** ve **enuno/claude-command-and-control (`matomo-api`)** standartlarını **GölgeSiber self-hosted Matomo (`LXC 114` — `https://matomo.golgesiber.com`)** altyapısına özel olarak birleştirir.
 
 > **Kapsam Sınırı:** Bu beceri **Matomo Reporting/Tracking API veri analizi, dönüşüm/trafik istihbaratı ve takip kodu/KVKK doğrulaması** içindir. Makale yazımı için `seo-content-master`, LXC/ZFS/yedekleme için `proxmox-ve-ops`, 502/SSL/DNS arızası için `homelab-network-troubleshoot` kullanılır.
 
@@ -22,10 +21,10 @@ Bu beceri; **AgriciDaniel/claude-seo (`seo-matomo`)** ve **enuno/claude-command-
 
 ## 🧭 1. GölgeSiber Matomo Altyapı Bağlamı (`LXC 114`)
 
-- **Kurumsal Adres:** `https://matomo.secops-domain.example.com` (`LXC 114`, `10.10.30.106:80`, VLAN 30 CLOUD).
-- **Ters Vekil & Gerçek Ziyaretçi IP'si:** Cloudflare Proxied → NPM (`10.10.10.106`) / NPMplus (`10.10.10.120`).
+- **Kurumsal Adres:** `https://matomo.golgesiber.com` (`LXC 114`, `10.30.30.106:80`, VLAN 30 CLOUD).
+- **Ters Vekil & Gerçek Ziyaretçi IP'si:** Cloudflare Proxied → NPM (`10.20.20.106`) / NPMplus (`10.20.20.120`).
   - *Kritik Kontrol:* Reverse proxy değişiminde (NPM → NPMplus) `/opt/matomo/config/config.ini.php` içindeki `trusted_proxies[]` ve `proxy_client_headers[]` (`HTTP_CF_CONNECTING_IP` / `HTTP_X_FORWARDED_FOR`) güncel değilse tüm ziyaretçiler proxy IP'si gibi görünür — analitik sapma görürsen ilk bunu kontrol et.
-- **Takip Edilen Ana Varlıklar:** `secops-domain.example.com`, `hotel-suites.example.com`, `ecommerce.example.com`.
+- **Takip Edilen Ana Varlıklar:** `golgesiber.com`, `dalamanairportsuites.com`, `golgekitabevi.com`.
 
 ---
 
@@ -50,7 +49,7 @@ curl -sS -X POST "${MATOMO_URL}/index.php" \
 | **Giriş Sayfaları (SEO)** | `Actions.getEntryPageUrls` (`flat=1&filter_limit=25`) | En çok trafik çeken & yüksek bounce oranlı landing page'ler |
 | **Çıkış & Sayfa Performansı** | `Actions.getPageUrls`, `Actions.getExitPageUrls` | Kullanıcıyı kaybeden sayfalar ve içerik derinliği |
 | **Organik & Yönlendirme Kaynakları** | `Referrers.getAll`, `Referrers.getSearchEngines`, `Referrers.getWebsites` | Google/Keşfet, sosyal medya ve yönlendirme kanalı payları |
-| **Cihaz & Ülke Dağılımı** | `DevicesDetection.getType`, `UserCountry.getCountry` | Mobil/masaüstü oranı (Keşfet & `hotel-suites.example.com` turist dağılımı) |
+| **Cihaz & Ülke Dağılımı** | `DevicesDetection.getType`, `UserCountry.getCountry` | Mobil/masaüstü oranı (Keşfet & `dalamanairportsuites.com` turist dağılımı) |
 | **Hedef & Dönüşüm (CRO)** | `Goals.get`, `Events.getCategory` | WhatsApp tıklaması, rezervasyon formu, affiliate/kitap tıklamaları |
 
 ### C. Kritik Matomo Tuzakları (GA4 ile Karıştırma!)
@@ -62,8 +61,8 @@ curl -sS -X POST "${MATOMO_URL}/index.php" \
 
 ## 🛡️ 3. Takip Kodu (`matomo.php`) & KVKK / Performans Denetimi
 
-Web sitelerinde (`secops-domain.example.com`, `hotel-suites.example.com`, `ecommerce.example.com`) Matomo entegrasyonu denetlenirken şu **5 noktayı** kontrol et:
-1. **Tek Kurumsal Uç Nokta:** Eski `matomo.d8el.dedyn.io` referansı yerine `//matomo.secops-domain.example.com/` kullanılıyor mu?
+Web sitelerinde (`golgesiber.com`, `dalamanairportsuites.com`, `golgekitabevi.com`) Matomo entegrasyonu denetlenirken şu **5 noktayı** kontrol et:
+1. **Tek Kurumsal Uç Nokta:** Eski `matomo.d8el.dedyn.io` referansı yerine `//matomo.golgesiber.com/` kullanılıyor mu?
 2. **KVKK & Çerezsiz İzleme:** Gereksiz çerez yükü olmadan IP maskeleme (2 bayt anonymization) ve `disableCookies` / rıza uyumu doğru mu?
 3. **Core Web Vitals Etkisi:** `matomo.js` script'i `async` / `defer` ile yükleniyor mu, LCP'yi bloke etmiyor mu?
 4. **Dönüşüm Olayları (Event Tracking):** Kritik CTA'lar (WhatsApp rezervasyon butonu, telefon tıklaması, form gönderimi, dış link) `trackEvent` ile ölçülüyor mu?
@@ -76,7 +75,7 @@ Web sitelerinde (`secops-domain.example.com`, `hotel-suites.example.com`, `ecomm
 Matomo verisini ham sayı olarak bırakma; ilgili uzman beceriye aksiyon olarak bağla:
 - **Yüksek trafik + yüksek bounce (>%70) veya düşen trendli blog sayfaları** → `seo-content-master` (Mod B: Quick Wins / BLUF ve CTR güncellemesi) için hedef URL listesi çıkar.
 - **Yüksek mobil çıkış / yavaş sayfa metrikleri** → `web-quality-modern-guidance` için LCP/mobil UX denetim listesi ver.
-- **Dalaman Suites (`hotel-suites.example.com`) ülke/cihaz/WhatsApp dönüşüm hunisi** → `str-revenue-listing-master` için dil/pazar önceliği öner.
+- **Dalaman Suites (`dalamanairportsuites.com`) ülke/cihaz/WhatsApp dönüşüm hunisi** → `str-revenue-listing-master` için dil/pazar önceliği öner.
 
 ---
 

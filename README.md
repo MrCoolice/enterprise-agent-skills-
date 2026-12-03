@@ -366,6 +366,11 @@ Released under the [MIT License](LICENSE).
 | `seo` | SEO & Organic Growth | 43K+ install #1 SEO architecture, programmatic search intent, and Google ranking engine. | seo audit, programmatic seo, keyword research |
 | `link-building` | Link Acquisition | 20K+ install Corey Haines authority backlink acquisition, digital PR, and outreach playbook. | link building, backlink outreach, unlinked mentions |
 | `link-prospecting` | SEO & Intelligence | 7.7K+ install automated high-DA guest post, resource page, and competitor link finder. | link prospecting, guest post targets, authority links |
+| `blender-asset-cinema` | 3D & Cinema | Photorealistic Blender 5.3 (OptiX) pipeline using Poly Haven/Sketchfab MCP assets, AgX, and live `look` QA (forbids primitive-cube modeling). | blender cinema, poly haven, sketchfab, agx, 3d animation |
+| `remotion-motion-cinema` | Motion Graphics & Maps | Vox/Johnny Harris documentary & viral Shorts motion graphics in Remotion (`MapLibre 3D`, `CesiumJS 3D`, tactile parchment highlights, infinite loops). | remotion cinema, 3d map flyover, maplibre, cesiumjs, kinetic typography |
+| `official-archive-media` | Documentary Media & Licensing | Verified Public Domain (DOJ/FBI/NASA/Wikimedia/Met CC0) + Pixabay 4K stock hunter with `SOURCES_LICENSE.json`, 2026 clip quotas, and mandatory Vision QA. | public domain archive, pixabay 4k, sources license, vision qa |
+
+> **2026 Token Efficiency Update:** All `SKILL.md` YAML descriptions have been compressed (`-36.2%` per-turn context overhead) and large skill bodies split into on-demand `references/full_reference.md` files (`-29.8%` total token footprint) using local Ollama (`qwen2.5-coder:14b`).
 
 ---
 

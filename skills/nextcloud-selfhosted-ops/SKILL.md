@@ -1,12 +1,12 @@
 ---
 name: nextcloud-selfhosted-ops
 description: >
-  Self-hosted Nextcloud (VM 103, nc.secops-domain.example.com) occ maintenance, PHP/Redis/cron tuning, trusted_proxies, OnlyOffice (CT 100), and WebDAV automation.
+  Self-hosted Nextcloud (VM 103, nc.golgesiber.com) occ maintenance, PHP/Redis/cron tuning, trusted_proxies, OnlyOffice (CT 100), and WebDAV automation.
 ---
 
 # ☁️ Nextcloud Self-Hosted Operasyon, `occ` Bakım & WebDAV Becerisi
 
-Bu beceri; resmi **nextcloud/nextcloud-skills** (üretim sunucusu/`occ` bakımı), **AlexMili/nextcloud-skill** ve **keithvassallomt/openclaw-nextcloud** en iyi pratiklerini **GölgeSiber Veri Merkezi (`VM 103: nc.secops-domain.example.com` + `CT 100: OnlyOffice`)** mimarisine özel olarak birleştirir.
+Bu beceri; resmi **nextcloud/nextcloud-skills** (üretim sunucusu/`occ` bakımı), **AlexMili/nextcloud-skill** ve **keithvassallomt/openclaw-nextcloud** en iyi pratiklerini **GölgeSiber Veri Merkezi (`VM 103: nc.golgesiber.com` + `CT 100: OnlyOffice`)** mimarisine özel olarak birleştirir.
 
 > **Kapsam Sınırı:** Bu beceri **Nextcloud uygulama içi `occ` yönetimi, `config.php`/PHP/Redis/cron optimizasyonu, OnlyOffice entegrasyonu ve WebDAV/Collectives/Deck API otomasyonu** içindir. `VM 103` snapshot/disk/PBS yedeği için `proxmox-ve-ops`, 502/DNS/SSL kesintisi için `homelab-network-troubleshoot` kullanılır.
 
@@ -24,9 +24,9 @@ Bu beceri; resmi **nextcloud/nextcloud-skills** (üretim sunucusu/`occ` bakımı
 
 ## 🧭 1. GölgeSiber Nextcloud Altyapı Bağlamı (`VM 103` + `CT 100`)
 
-- **Ana Sunucu:** `VM 103 (NextCloud)` — `10.10.30.103` (VLAN 30 CLOUD), `4 vCPU / 8 GB RAM / 100 GB` (`HDD_Havuz`), Kurumsal URL: `https://nc.secops-domain.example.com`.
-- **Ofis Motoru:** `CT 100 (OnlyOffice)` — `10.10.30.108` (VLAN 30 CLOUD). **Kritik Uyku Kuralı:** `00:00 – 08:30` arası gece uykusundadır; bu saatlerde belge açma hatası görülürse önce `CT 100` uyku durumu kontrol edilir (`/start 100`).
-- **Ters Vekil & Gerçek IP Uyumu:** Cloudflare + NPM (`10.10.10.106`) → NPMplus (`10.10.10.120`). Proxy geçişinde `/var/www/nextcloud/config/config.php` içindeki `trusted_domains`, `trusted_proxies`, `overwrite.cli.url` ve `overwriteprotocol => 'https'` alanları senkron tutulmalıdır.
+- **Ana Sunucu:** `VM 103 (NextCloud)` — `10.30.30.103` (VLAN 30 CLOUD), `4 vCPU / 8 GB RAM / 100 GB` (`HDD_Havuz`), Kurumsal URL: `https://nc.golgesiber.com`.
+- **Ofis Motoru:** `CT 100 (OnlyOffice)` — `10.30.30.108` (VLAN 30 CLOUD). **Kritik Uyku Kuralı:** `00:00 – 08:30` arası gece uykusundadır; bu saatlerde belge açma hatası görülürse önce `CT 100` uyku durumu kontrol edilir (`/start 100`).
+- **Ters Vekil & Gerçek IP Uyumu:** Cloudflare + NPM (`10.20.20.106`) → NPMplus (`10.20.20.120`). Proxy geçişinde `/var/www/nextcloud/config/config.php` içindeki `trusted_domains`, `trusted_proxies`, `overwrite.cli.url` ve `overwriteprotocol => 'https'` alanları senkron tutulmalıdır.
 - **Aktif Temel Uygulamalar:** `Collectives` (ana bilgi üssü), `GroupFolders`, `Two-Factor MFA`, `rclone WebDAV` (`ProxmoxHostBackups` hedefi).
 
 ---
@@ -60,12 +60,12 @@ sudo -u www-data php /var/www/nextcloud/occ background-job:list --limit=10
 
 1. **OnlyOffice Entegrasyon Kontrolü:**
    - Hem Nextcloud hem OnlyOffice tarafında `JWT_SECRET` eşleşmeli ve `Authorization` başlığı ters vekilde (NPM/NPMplus) düşürülmemelidir.
-   - İç ağ (Split-DNS) üzerinden `nc.secops-domain.example.com` ve OnlyOffice birbirine geçerli SSL sertifikasıyla ulaşabilmelidir.
+   - İç ağ (Split-DNS) üzerinden `nc.golgesiber.com` ve OnlyOffice birbirine geçerli SSL sertifikasıyla ulaşabilmelidir.
 2. **Güvenli API & WebDAV Erişimi:**
    - Otomasyonlar (`rclone`, betikler, harici araçlar) için ana hesap parolası **asla kullanılmaz**; her servis için ayrı, iptal edilebilir **App Password** (`Settings -> Security -> Devices & sessions`) üretilir.
    - Standart uç noktalar:
-     - **WebDAV (Dosyalar / Collectives):** `https://nc.secops-domain.example.com/remote.php/dav/files/<USER>/`
-     - **CalDAV / CardDAV (Takvim, Görevler, Kişiler):** `https://nc.secops-domain.example.com/remote.php/dav/`
+     - **WebDAV (Dosyalar / Collectives):** `https://nc.golgesiber.com/remote.php/dav/files/<USER>/`
+     - **CalDAV / CardDAV (Takvim, Görevler, Kişiler):** `https://nc.golgesiber.com/remote.php/dav/`
      - **OCS / Notes / Deck API:** `OCS-APIRequest: true` + `Accept: application/json` başlıkları zorunludur.
    - `Collectives` klasörü yerel dosya izleyici (`watcher.py`) ve masaüstü Nextcloud istemcisiyle senkron olduğu için toplu dosya silme/yeniden adlandırma öncesi çakışma (`conflicted copy`) riskini kontrol et.
 

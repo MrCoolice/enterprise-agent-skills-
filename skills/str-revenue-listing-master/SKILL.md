@@ -1,12 +1,11 @@
 ---
 name: str-revenue-listing-master
-description: >
-  Short-Term Rental (STR) revenue management, competitor nightly-rate benchmarking, OTA commission parity (Airbnb, Booking.com), and listing optimization.
+description: "STR revenue management, competitor benchmarking, OTA commission parity, and listing optimization."
 ---
 
 # 🏨 Dalaman Airport Suites — STR Gelir, Fiyatlandırma ve İlan Optimizasyonu Becerisi
 
-Bu beceri; **msg2ai/vacationrental-team-skills** çoklu rol mimarisi ile **OpenBnB / AirROI** rakip fiyatlandırma metodolojisini **`hotel-suites.example.com`**, **Airbnb** ve **Booking.com** kanallarına özel olarak birleştirir.
+Bu beceri; **msg2ai/vacationrental-team-skills** çoklu rol mimarisi ile **OpenBnB / AirROI** rakip fiyatlandırma metodolojisini **`dalamanairportsuites.com`**, **Airbnb** ve **Booking.com** kanallarına özel olarak birleştirir.
 
 ---
 
@@ -21,7 +20,7 @@ Fiyat belirleme veya dönem değerlendirmesi istendiğinde şu adımları uygula
 
 2. **Kanal Bazlı Net Gelir Eşitliği (OTA Commission Parity):**
    Misafirin ödediği toplam fiyat ile senin eline geçen net tutarı eşitlemek için şu formülü kullan:
-   - **Doğrudan Web Sitesi (`hotel-suites.example.com`):** Baz Net Fiyat ($P_{net}$) — %0 OTA komisyonu. *(Misafire %8–10 doğrudan rezervasyon indirimi vererek hem misafire kazandır hem de komisyonsuz daha yüksek net gelir elde et!)*
+   - **Doğrudan Web Sitesi (`dalamanairportsuites.com`):** Baz Net Fiyat ($P_{net}$) — %0 OTA komisyonu. *(Misafire %8–10 doğrudan rezervasyon indirimi vererek hem misafire kazandır hem de komisyonsuz daha yüksek net gelir elde et!)*
    - **Airbnb:** Komisyon yapısına göre (Split Fee ~%3 ev sahibi veya Host-Only ~%15) net geliri koruyacak şekilde fiyatlandır.
    - **Booking.com:** Ortalama %15–%18 komisyon (+ Genius/tercihli program varsa ek pay) nedeniyle, eline aynı net tutarın geçmesi için Booking liste fiyatını `P_net / (1 - komisyon_orani)` formülüyle yukarı ayarla.
 
@@ -58,7 +57,7 @@ Talep edildiğinde şu 4 kritik temas noktası için kopyala-yapıştır mesajla
 1. **Anında Rezervasyon Karşılama:** Uçuş saatini sorma (Dalaman havalimanı geliş/gidiş saati erken/geç check-in planlaması için), transfer/taksi bilgisi.
 2. **Check-in Öncesi (24 Saat Kala):** Google Maps pini, kapı/kutu şifresi, WiFi adı/şifresi, yakındaki market/restoran önerisi.
 3. **Konaklama Ortası (1. Gece Sonrası Nabız Yoklama):** *"Her şey yolunda mı, eksiğiniz var mı?"* — sorun varsa yorumlara yansımadan çöz!
-4. **Check-out & 5 Yıldız / 10 Puan Daveti:** Teşekkür + nazik değerlendirme ricası + bir sonraki gelişte `hotel-suites.example.com` üzerinden doğrudan rezervasyonda indirim hatırlatması.
+4. **Check-out & 5 Yıldız / 10 Puan Daveti:** Teşekkür + nazik değerlendirme ricası + bir sonraki gelişte `dalamanairportsuites.com` üzerinden doğrudan rezervasyonda indirim hatırlatması.
 
 ---
 

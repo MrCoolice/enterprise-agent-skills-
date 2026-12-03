@@ -1,12 +1,11 @@
 ---
 name: web-quality-modern-guidance
-description: >
-  Modern web engineering, Core Web Vitals (LCP/INP/CLS), Lighthouse 95+, Next.js 16, React 19, Strict TS, Tailwind, and Prisma/SQLite hygiene. Use for web code refactoring and performance audits.
+description: "Web code refactoring, performance audits, Core Web Vitals, Lighthouse 95+, Next.js 16, React 19, Strict TS, Tailwind,."
 ---
 
 # ⚡ Modern Web Guidance & Web Quality Uzman Becerisi
 
-Bu beceri; **GoogleChrome/modern-web-guidance** (Paul Irish) ve **addyosmani/web-quality-skills** standartlarını **hotel-suites.example.com**, **secops-domain.example.com** ve tüm web projelerinde uygulanabilir kalıcı mühendislik kurallarına dönüştürür.
+Bu beceri; **GoogleChrome/modern-web-guidance** (Paul Irish) ve **addyosmani/web-quality-skills** standartlarını **dalamanairportsuites.com**, **golgesiber.com** ve tüm web projelerinde uygulanabilir kalıcı mühendislik kurallarına dönüştürür.
 
 ---
 

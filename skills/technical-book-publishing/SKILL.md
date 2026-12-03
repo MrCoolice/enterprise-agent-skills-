@@ -23,7 +23,7 @@ Her yeni bölüm, revizyon veya hakem incelemesi şu 10 kanuna birebir uymak zor
    - `> 💡 **SAHA İNCİSİ — ...**` (GölgeSiber saha tecrübesi ve pro ipucu)
 5. **Bölüm Girişi Kancası (Hook):** Ansiklopedi tanımıyla değil; gerçek bir saha arızası, güvenlik açığı veya çarpıcı senaryo ile başla.
 6. **16x24 cm B5 Matbaa Disiplini:** Yatay taşan geniş tablolar ve 72–78 karakteri aşan uzun kod/komut satırları yasaktır (satırları temiz böl veya özetle).
-7. **300 DPI Lab Görselleri + QR Video Köprüsü:** İnternetten bulanık görsel alınmaz; tüm ekran görüntüleri izole `vmbr99` labında 2026 MVC temasında üretilir, kritik adımlarda `secops-domain.example.com/opnsense/vXX` QR referansı tutulur.
+7. **300 DPI Lab Görselleri + QR Video Köprüsü:** İnternetten bulanık görsel alınmaz; tüm ekran görüntüleri izole `vmbr99` labında 2026 MVC temasında üretilir, kritik adımlarda `golgesiber.com/opnsense/vXX` QR referansı tutulur.
 8. **Sözlük & Çapraz Başvuru (`Ek_A`):** Terim tekrarlarıyla metni şişirme; ilk geçişte `*(Bkz. Sözlük)*`, diğer bölümlere kesin `Bölüm X.Y` / `Şekil X.Y` numarasıyla bağla.
 9. **Türkiye Saha Gerçekliği:** Türk Telekom PPPoE VLAN 35, CGNAT, Proxmox Checksum Offload, SSD ömrünü koruyan MFS RAM diskleri ve yerli donanım/ISP deneyimleri doğal olarak işlenir.
 10. **2026 Paradigma Doğruluğu:** Eski ISC DHCP yerine **Kea DHCP** (ve hibrit Dnsmasq), OpenVPN yerine **WireGuard (kmod)**, **CrowdSec (`os-crowdsec`)**, **FreeBSD 14+** ve **OPNsense 26.7+ MVC arayüzü** esas alınır.

@@ -1,7 +1,6 @@
 ---
 name: docker-linux-deploy-ops
-description: >
-  Debian 13 LXC/VM application layer, Docker Compose hardening, systemd units, logrotate/TBW protection, and zero-downtime GitHub-to-LXC deployments.
+description: "Docker deployment on Debian 13 with LXC/VM, Docker Compose hardening, systemd units, logrotate protection, and zero-downtime."
 ---
 
 # 🐳 Docker Compose, Debian 13 `systemd` & GitHub → LXC Deployment Becerisi
@@ -26,11 +25,11 @@ Bu beceri; resmi **docker/skills** (`docker-compose-patterns` ve konteyner güve
 
 | Proje | Yerel (`Windows`) | Repo | Hedef LXC & IP | Yığın / Servis |
 | :--- | :--- | :--- | :--- | :--- |
-| **GolgeSiber-v3** | `C:\Projects\golgesiber-v3` | `devops-engineer/golgesiber-v3` | `CT 115` (`10.10.10.104`) | Next.js 16 + React 19 + TS + SQLite/Prisma (`systemd` / PM2) |
-| **Dalaman Suites** | `C:\Projects\booking-whatsapp-bot` | `devops-engineer/booking-whatsapp-bot` | `CT 116` (`10.10.10.116`) | FastAPI + Baileys (`/opt/dalaman-suite/app`, `dalaman-suite.service`, `dalaman-gateway.service`) |
-| **GolgeKitabeviWP** | `C:\Projects\golgekitabevi-wp` | `devops-engineer/golgekitabevi-wp` | `CT 113` (`10.10.10.113`) | WordPress / PHP 8.4-FPM (`/var/www/html/wordpress`) |
-| **Dashboard** | `C:\Projects\golgesiber-dashboard` | `devops-engineer/golgesiber-dashboard` | `CT 108` (`10.10.10.101`) | Node.js |
-| **NPMplus** | — | Alpine 3.24 + Docker | `CT 104` (`10.10.10.120`) | Docker Compose (`NPMplus` + `CrowdSec Bouncer` + `GoAccess`) |
+| **GolgeSiber-v3** | `C:\Projects\golgesiber-v3` | `MrCoolice/golgesiber-v3` | `CT 115` (`10.20.20.104`) | Next.js 16 + React 19 + TS + SQLite/Prisma (`systemd` / PM2) |
+| **Dalaman Suites** | `C:\Projects\booking-whatsapp-bot` | `MrCoolice/booking-whatsapp-bot` | `CT 116` (`10.20.20.116`) | FastAPI + Baileys (`/opt/dalaman-suite/app`, `dalaman-suite.service`, `dalaman-gateway.service`) |
+| **GolgeKitabeviWP** | `C:\Projects\golgekitabevi-wp` | `MrCoolice/golgekitabevi-wp` | `CT 113` (`10.20.20.113`) | WordPress / PHP 8.4-FPM (`/var/www/html/wordpress`) |
+| **Dashboard** | `C:\Projects\golgesiber-dashboard` | `MrCoolice/golgesiber-dashboard` | `CT 108` (`10.10.10.101`) | Node.js |
+| **NPMplus** | — | Alpine 3.24 + Docker | `CT 104` (`10.20.20.120`) | Docker Compose (`NPMplus` + `CrowdSec Bouncer` + `GoAccess`) |
 
 ---
 

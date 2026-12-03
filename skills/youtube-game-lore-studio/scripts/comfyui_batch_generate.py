@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """
-comfyui_batch_generate.py - Gece Lore Local RTX 4070 ComfyUI Batch Image Generator
-Starts ComfyUI headless in the same session (if not already running), generates all missing
-16:9 scene paintings from scenes_v2.json using Juggernaut-XL v9 (or any configured SDXL checkpoint),
-creates 9:16 Shorts crops via FFmpeg, and cleanly shuts down ComfyUI when done.
-Zero API quota, zero credits, 100% local NVIDIA RTX GPU.
+comfyui_batch_generate.py - Gece Lore Local RTX 4070 ComfyUI Batch Image Generator (v2)
+Supports canonical scenes.json (auto-normalizing image_prompt/ai_image_prompt/prompt and asset paths),
+pillar-aware style suffixes (--style), dynamic episode prefixes (--prefix), and writes ready-to-render
+scenes_16x9.json & scenes_9x16.json manifests for render_video_engine.py.
 """
 
 import os
+import re
 import sys
 import json
 import time
-import shutil
-import random
 import argparse
 import subprocess
 import urllib.request
@@ -23,17 +21,49 @@ DEFAULT_CHECKPOINT = "Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"
 COMFY_HOST = "127.0.0.1"
 COMFY_PORT = 8188
 
-GECE_LORE_STYLE_SUFFIX = (
-    ", aged dark oil painting on canvas, low-key chiaroscuro Rembrandt lighting, "
-    "deep obsidian shadows, antique tarnished gold rim light, atmospheric gothic dust, "
-    "museum concept art quality, rich brushwork, cinematic 16:9 widescreen"
-)
+STYLE_SUFFIXES = {
+    "gotik": (
+        ", aged dark oil painting on canvas, low-key chiaroscuro Rembrandt lighting, "
+        "deep obsidian shadows, antique tarnished gold rim light, atmospheric gothic dust, "
+        "museum concept art quality, cinematic 16:9 widescreen"
+    ),
+    "oyun": (
+        ", grimdark game concept art, monumental chiaroscuro architecture, "
+        "rain and ember atmosphere, weathered metal and stone textures, 35mm anamorphic, 8k"
+    ),
+    "film": (
+        ", 35mm Kodak 5247 film still, Panavision anamorphic horizontal flare, "
+        "atmospheric haze, moody practical cinema lighting, natural film grain, 8k"
+    ),
+    "dizi": (
+        ", moody nocturnal cinematic still, 16mm film grain, desaturated shadows "
+        "with warm amber practical lighting, dramatic wide composition, 8k"
+    ),
+    "samurai": (
+        ", moody stylized dark painterly illustration, dramatic ink wash and obsidian silhouettes, "
+        "crimson and amber rim highlights, misty ancient wasteland, wide cinematic framing, 8k"
+    ),
+    "astronomi": (
+        ", hyper-realistic astrophysics space photography, true pitch black vacuum, "
+        "subtle plasma glow and gravitational light arcs, colossal cosmic scale, IMAX 8k"
+    ),
+    "kitap": (
+        ", classic dark literary oil painting, flickering lantern illumination, "
+        "aged parchment palette, misty gothic depth, contemplative atmosphere, 8k"
+    ),
+    "none": "",
+}
 
-GECE_LORE_NEGATIVE = (
-    "text, letters, watermark, signature, logo, bright daylight, neon colors, "
-    "oversaturated, cartoon, anime, plastic 3d render, blurry, low quality, deformed, "
-    "modern UI, frame border, split screen"
-)
+NEGATIVE_PRESETS = {
+    "default": (
+        "text, letters, watermark, signature, logo, bright daylight, neon colors, "
+        "oversaturated, plastic 3d render, blurry, low quality, deformed, modern UI, frame border, split screen"
+    ),
+    "samurai": (
+        "text, letters, watermark, signature, logo, bright cheerful daylight, chibi, cute, "
+        "plastic 3d cgi, blurry, low quality, deformed hands, modern UI, frame border, split screen"
+    ),
+}
 
 
 def is_server_ready(base_url: str) -> bool:
@@ -129,7 +159,7 @@ def queue_and_wait(base_url: str, workflow: dict, comfy_output_dir: str, timeout
 
 def convert_to_jpg_and_shorts(src_png: str, dst_16x9_jpg: str, dst_9x16_jpg: str):
     os.makedirs(os.path.dirname(dst_16x9_jpg), exist_ok=True)
-    # Upscale cleanly to 1920x1080 JPG
+    os.makedirs(os.path.dirname(dst_9x16_jpg), exist_ok=True)
     subprocess.run(
         [
             "ffmpeg", "-y", "-i", src_png,
@@ -138,7 +168,6 @@ def convert_to_jpg_and_shorts(src_png: str, dst_16x9_jpg: str, dst_9x16_jpg: str
         ],
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
     )
-    # Create 1080x1920 Shorts vertical crop
     subprocess.run(
         [
             "ffmpeg", "-y", "-i", dst_16x9_jpg,
@@ -149,10 +178,51 @@ def convert_to_jpg_and_shorts(src_png: str, dst_16x9_jpg: str, dst_9x16_jpg: str
     )
 
 
+def normalize_scene_record(sc: dict, idx: int, ep_dir: str) -> dict:
+    sid = int(sc.get("scene_id") or sc.get("scene_index") or idx)
+    asset_rel = sc.get("asset_file") or f"assets/scene_{sid:02d}.jpg"
+    shorts_rel = sc.get("shorts_file") or f"assets/scene_{sid:02d}_shorts.jpg"
+    raw_prompt = (
+        sc.get("image_prompt")
+        or sc.get("ai_image_prompt")
+        or sc.get("prompt")
+        or f"Dark cinematic atmospheric scene depicting: {sc.get('narration_excerpt', 'ancient mystery')}"
+    )
+    return {
+        "scene_id": sid,
+        "duration_sec": sc.get("duration_sec") or sc.get("duration_seconds") or sc.get("duration") or 8,
+        "asset_file": asset_rel,
+        "shorts_file": shorts_rel,
+        "dst16": os.path.join(ep_dir, asset_rel) if not os.path.isabs(asset_rel) else asset_rel,
+        "dst9": os.path.join(ep_dir, shorts_rel) if not os.path.isabs(shorts_rel) else shorts_rel,
+        "raw_prompt": raw_prompt.replace("--ar 16:9", "").strip(),
+    }
+
+
+def write_render_manifests(ep_dir: str, normalized: list):
+    manifest_16 = [
+        {"scene_id": n["scene_id"], "image": n["dst16"], "duration_sec": n["duration_sec"]}
+        for n in normalized
+    ]
+    manifest_9 = [
+        {"scene_id": n["scene_id"], "image": n["dst9"], "duration_sec": n["duration_sec"]}
+        for n in normalized
+    ]
+    p16 = os.path.join(ep_dir, "scenes_16x9.json")
+    p9 = os.path.join(ep_dir, "scenes_9x16.json")
+    with open(p16, "w", encoding="utf-8") as f:
+        json.dump(manifest_16, f, indent=2, ensure_ascii=False)
+    with open(p9, "w", encoding="utf-8") as f:
+        json.dump(manifest_9, f, indent=2, ensure_ascii=False)
+    print(f"[COMFYUI BATCH] Manifests ready: {p16} & {p9}", flush=True)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Gece Lore Local RTX ComfyUI Batch Scene Generator")
-    parser.add_argument("--scenes-json", required=True, help="Path to scenes_v2.json")
+    parser = argparse.ArgumentParser(description="Gece Lore Local RTX ComfyUI Batch Scene Generator (v2)")
+    parser.add_argument("--scenes-json", required=True, help="Path to canonical scenes.json")
     parser.add_argument("--ep-dir", required=True, help="Episode base directory")
+    parser.add_argument("--style", choices=list(STYLE_SUFFIXES.keys()), default="gotik", help="Visual pillar style suffix")
+    parser.add_argument("--prefix", default=None, help="Output filename prefix (auto-derived from ep-dir if omitted)")
     parser.add_argument("--comfy-root", default=DEFAULT_COMFY_ROOT)
     parser.add_argument("--checkpoint", default=DEFAULT_CHECKPOINT)
     parser.add_argument("--steps", type=int, default=30)
@@ -160,24 +230,26 @@ def main():
     parser.add_argument("--limit", type=int, default=0, help="Max missing scenes to generate (0 = all)")
     args = parser.parse_args()
 
-    with open(args.scenes_json, "r", encoding="utf-8") as f:
-        scenes = json.load(f)
+    ep_dir = os.path.abspath(args.ep_dir)
+    prefix = args.prefix or re.sub(r"[^a-zA-Z0-9_]+", "_", os.path.basename(ep_dir)).lower()[:24]
+    style_suffix = STYLE_SUFFIXES[args.style]
+    neg_prompt = NEGATIVE_PRESETS.get(args.style, NEGATIVE_PRESETS["default"])
 
-    missing = []
-    for sc in scenes:
-        dst16 = os.path.join(args.ep_dir, sc["asset_file"])
-        dst9 = os.path.join(args.ep_dir, sc["shorts_file"])
-        if not os.path.exists(dst16):
-            missing.append((sc, dst16, dst9))
+    with open(args.scenes_json, "r", encoding="utf-8") as f:
+        raw_scenes = json.load(f)
+
+    normalized = [normalize_scene_record(sc, idx, ep_dir) for idx, sc in enumerate(raw_scenes, 1)]
+    missing = [n for n in normalized if not os.path.exists(n["dst16"])]
 
     if not missing:
-        print("[COMFYUI BATCH] All scenes already exist on disk. Nothing to generate.")
+        print("[COMFYUI BATCH] All scenes already exist on disk. Refreshing render manifests...")
+        write_render_manifests(ep_dir, normalized)
         return
 
     if args.limit > 0:
         missing = missing[: args.limit]
 
-    print(f"[COMFYUI BATCH] Missing scenes to generate on local RTX 4070: {len(missing)}")
+    print(f"[COMFYUI BATCH v2] Missing scenes: {len(missing)} | Style: {args.style} | Prefix: {prefix}")
 
     base_url = f"http://{COMFY_HOST}:{COMFY_PORT}"
     comfy_py = os.path.join(args.comfy_root, "python_embeded", "python.exe")
@@ -187,7 +259,7 @@ def main():
     started_proc = None
     boot_log_f = None
     if not is_server_ready(base_url):
-        print("[COMFYUI BATCH] Starting local ComfyUI server headless...", flush=True)
+        print("[COMFYUI BATCH v2] Starting local ComfyUI server headless...", flush=True)
         boot_log_path = os.path.join(args.comfy_root, "comfyui_boot.log")
         boot_log_f = open(boot_log_path, "w", encoding="utf-8")
         started_proc = subprocess.Popen(
@@ -209,43 +281,42 @@ def main():
             time.sleep(1.0)
         if not ready:
             started_proc.terminate()
-            boot_log_f.flush()
-            with open(boot_log_path, "r", encoding="utf-8", errors="ignore") as rf:
-                err = rf.read()
-            raise TimeoutError(f"ComfyUI server did not become ready in 180s:\n{err[-1500:]}")
-        print("[COMFYUI BATCH] ComfyUI server is READY on RTX 4070.", flush=True)
+            raise TimeoutError("ComfyUI server did not become ready in 180s.")
+        print("[COMFYUI BATCH v2] ComfyUI server is READY on RTX 4070.", flush=True)
 
     try:
-        for idx, (sc, dst16, dst9) in enumerate(missing, 1):
-            sid = sc["scene_id"]
-            raw_prompt = sc["image_prompt"].replace("--ar 16:9", "").strip()
-            full_prompt = raw_prompt + GECE_LORE_STYLE_SUFFIX
+        for idx, n in enumerate(missing, 1):
+            sid = n["scene_id"]
+            full_prompt = n["raw_prompt"] + style_suffix
             seed = 40000 + sid * 137
 
-            print(f"  [{idx}/{len(missing)}] S{sid:02d} -> {os.path.basename(dst16)} (seed={seed})...", flush=True)
+            print(f"  [{idx}/{len(missing)}] S{sid:02d} -> {os.path.basename(n['dst16'])} (seed={seed})...", flush=True)
             wf = build_sdxl_workflow(
                 prompt=full_prompt,
-                negative=GECE_LORE_NEGATIVE,
+                negative=neg_prompt,
                 checkpoint=args.checkpoint,
                 steps=args.steps,
                 cfg=args.cfg,
                 seed=seed,
-                filename_prefix=f"ep01_s{sid:02d}",
+                filename_prefix=f"{prefix}_s{sid:02d}",
             )
             t0 = time.time()
             png_path = queue_and_wait(base_url, wf, comfy_out_dir)
-            convert_to_jpg_and_shorts(png_path, dst16, dst9)
-            print(f"    [OK] Saved 16:9 & 9:16 in {time.time() - t0:.1f}s -> {os.path.basename(dst16)}", flush=True)
+            convert_to_jpg_and_shorts(png_path, n["dst16"], n["dst9"])
+            print(f"    [OK] Saved 16:9 & 9:16 in {time.time() - t0:.1f}s", flush=True)
     finally:
         if started_proc is not None:
-            print("[COMFYUI BATCH] Shutting down headless ComfyUI server...")
+            print("[COMFYUI BATCH v2] Shutting down headless ComfyUI server...")
             started_proc.terminate()
             try:
                 started_proc.wait(timeout=10)
             except Exception:
                 started_proc.kill()
+        if boot_log_f is not None:
+            boot_log_f.close()
 
-    print(f"[COMFYUI BATCH] [OK] Completed {len(missing)} scene(s) locally on RTX 4070.")
+    write_render_manifests(ep_dir, normalized)
+    print(f"[COMFYUI BATCH v2] [OK] Completed {len(missing)} scene(s) locally on RTX 4070.")
 
 
 if __name__ == "__main__":

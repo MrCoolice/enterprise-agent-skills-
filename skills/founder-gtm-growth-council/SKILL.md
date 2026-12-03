@@ -1,12 +1,11 @@
 ---
 name: founder-gtm-growth-council
-description: >
-  Solo-founder idea validation (/validate-idea), MVP scoping (/mvp-scope), value pricing, GTM launch roadmaps, and 4-role executive critiques for GolGeSiber projects.
+description: "Validates ideas, scopes MVPs, prices value, creates GTM roadmaps, and critiques projects for GolGeSiber."
 ---
 
 # 🚀 Kurucu Strateji, Ürün Konumlandırma, Fiyatlama & GTM Kurulu Becerisi
 
-Bu beceri; **Jakeschincariol/founder-skill**, **emotixco/claude-skills-founder**, **firatcand/founder-skills** ve **coreyhaines31/marketingskills** (`product-marketing`, `positioning`, `pricing-strategy`, `launch-strategy`, `newsletter`, `referral-program`, `marketing-council`) strateji modüllerini **GölgeSiber ekosistemi** (OPNsense 2026 Kitabı lansmanı, `secops-domain.example.com`, `hotel-suites.example.com`, `ecommerce.example.com`, *Bir Kitap Bir Nefes* ve yeni oyun/SaaS fikirleri) için birleştirir.
+Bu beceri; **Jakeschincariol/founder-skill**, **emotixco/claude-skills-founder**, **firatcand/founder-skills** ve **coreyhaines31/marketingskills** (`product-marketing`, `positioning`, `pricing-strategy`, `launch-strategy`, `newsletter`, `referral-program`, `marketing-council`) strateji modüllerini **GölgeSiber ekosistemi** (OPNsense 2026 Kitabı lansmanı, `golgesiber.com`, `dalamanairportsuites.com`, `golgekitabevi.com`, *Bir Kitap Bir Nefes* ve yeni oyun/SaaS fikirleri) için birleştirir.
 
 > **Kapsam Sınırı:** Bu beceri **iş fikri doğrulama, MVP kapsamı, konumlandırma, fiyatlama psikolojisi, lansman (GTM) planı, bülten/e-posta hunileri ve yönetim kurulu eleştirisi** içindir. Blog/SEO makalesi için `seo-content-master`, sosyal medya takvimi için `social-media-growth`, Dalaman gecelik OTA fiyatlaması için `str-revenue-listing-master`, kitap bölüm yazımı için `technical-book-publishing` kullanılır.
 
@@ -15,7 +14,7 @@ Bu beceri; **Jakeschincariol/founder-skill**, **emotixco/claude-skills-founder**
 ## 🎯 1. Temel Kurucu Komutları & Çalışma Modları
 
 1. **`/validate-idea` (Fikir Doğrulama & Acımasız Eleme):**
-   - Tek bir satır kod yazmadan veya harcama yapmadan önce fikri şu **5 filtreden** geçir: (1) Acil ve parası ödenen bir ağrı var mı? (2) Hedef kitle (Türkiye/Global) kim ve nereden ulaşılır? (3) Alternatiflere karşı 10x fark veya benzersiz dağıtım avantajın (mevcut `secops-domain.example.com` / kitap / Dalaman trafiği) ne? (4) Birim ekonomi (maliyet, zaman, TBW/sunucu yükü, vergi, kâr marjı) pozitif mi? (5) 14 günde ilk gerçek talep kanıtı (ön sipariş, bekleme listesi, ödeme) nasıl test edilir?
+   - Tek bir satır kod yazmadan veya harcama yapmadan önce fikri şu **5 filtreden** geçir: (1) Acil ve parası ödenen bir ağrı var mı? (2) Hedef kitle (Türkiye/Global) kim ve nereden ulaşılır? (3) Alternatiflere karşı 10x fark veya benzersiz dağıtım avantajın (mevcut `golgesiber.com` / kitap / Dalaman trafiği) ne? (4) Birim ekonomi (maliyet, zaman, TBW/sunucu yükü, vergi, kâr marjı) pozitif mi? (5) 14 günde ilk gerçek talep kanıtı (ön sipariş, bekleme listesi, ödeme) nasıl test edilir?
 2. **`/mvp-scope` (Kapsam Sürünmesini Öldürme):**
    - Yeni bir ürün, oyun veya araç fikrinde özellikleri **Olmazsa Olmaz (V1 — 1 Hafta)** vs. **V2 (İlk 10 Gerçek Kullanıcıdan Sonra)** olarak acımasızca böl; gereksiz "havalı ama satmayan" özellikleri kes.
 3. **`/pricing-strategy` (Teklif & Fiyatlama Psikolojisi — Value Equation):**
@@ -39,7 +38,7 @@ Bu beceri; **Jakeschincariol/founder-skill**, **emotixco/claude-skills-founder**
 
 ## 📧 3. Bülten (Newsletter), E-Posta Hunileri & Yönlendirme (Referral)
 
-Web sitelerinde (`secops-domain.example.com`, `ecommerce.example.com`, OPNsense Kitap ön okuma) sosyal medya algoritmasına bağımlı kalmamak için sahip olunan kitle (owned audience) kurgusu:
+Web sitelerinde (`golgesiber.com`, `golgekitabevi.com`, OPNsense Kitap ön okuma) sosyal medya algoritmasına bağımlı kalmamak için sahip olunan kitle (owned audience) kurgusu:
 1. **Değerli Kurşun Mıknatısı (Lead Magnet):** *"Abone ol"* yerine somut karşılık (*OPNsense 2026 Modül 1 Ücretsiz PDF Ön Okuma*, *Gölge Kitabevi Haftalık Nadir İlk Baskılar Listesi*, *Dalaman %15 Doğrudan Rezervasyon Kuponu `SERENE15`*).
 2. **3–5 Maillik Karşılama Dizisi:** (1) Anında teslimat + hikâye → (2) En büyük hata / hızlı zafer → (3) Saha vakası / sosyal kanıt → (4) Net teklif / aksiyon çağrısı.
 3. **KVKK / İYS & Teslimat Hijyeni:** Çift onay (double opt-in), tek tıkla çıkış ve gönderici domainde SPF/DKIM/DMARC uyumu (`cloudflare-edge-proxy-secops`).

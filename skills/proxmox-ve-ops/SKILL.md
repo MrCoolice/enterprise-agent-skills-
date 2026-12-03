@@ -1,7 +1,6 @@
 ---
 name: proxmox-ve-ops
-description: >
-  Proxmox VE (pvenew) VM/LXC lifecycle (qm/pct), ZFS pool & SSD TBW protection, FAZ 0 snapshots, PBS (VM 102) backup audits, and PVE REST API automation.
+description: "Proxmox VE VM/LXC lifecycle, ZFS pool protection, FAZ snapshots, PBS audits, and REST API automation."
 ---
 
 # 🖥️ Proxmox VE, ZFS, PBS & API Operasyon Uzman Becerisi
@@ -39,7 +38,7 @@ Bu beceri; **eddygk/proxmox-ops**, **Servosity/msp-skills**, **Redth/homelab-ass
 2. **Temiz Kapatma ve Bakım Farkındalığı:**
    - Zorla `stop` yerine her zaman `qm shutdown` / `pct shutdown` tercih et.
    - `VM 102 (PBS)` veya `CT 100 (OnlyOffice)` üzerinde işlem yaparken **Uptime Kuma (`CT 110`) bakım pencerelerini** ve **`pbs-power-scheduler.sh` aktif `vzdump` kilidini** bozma; PBS'i asla aktif `vzdump` sürerken kapatma.
-   - Yeni VM/LXC açılırken `pve-interactive-bot.py` (`@your_noc_alert_bot`) ve `Uptime Kuma` envanterine eklenmesini hatırlat.
+   - Yeni VM/LXC açılırken `pve-interactive-bot.py` (`@d8el_bot`) ve `Uptime Kuma` envanterine eklenmesini hatırlat.
 
 ---
 

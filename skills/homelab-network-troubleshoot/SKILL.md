@@ -1,7 +1,6 @@
 ---
 name: homelab-network-troubleshoot
-description: >
-  Read-only-first 6-step live network & service diagnostics across Client -> VLAN -> OPNsense -> AdGuard -> NPMplus -> LXC. Use for live outages, DNS/502 errors, and TLS drops.
+description: "Perform live network & service diagnostics from Client to LXC for outages, DNS/502 errors, and TLS drops."
 ---
 
 # 🩺 Homelab & Veri Merkezi Canlı Ağ Arıza Giderme Becerisi
@@ -31,7 +30,7 @@ Bir servis açılmadığında körlemesine aramak yerine hatayı şu **7 durak**
   ➔ [3] DNS Çözümleme (AdGuard Home CT 109: 10.40.40.109 ➔ OPNsense Unbound Split DNS)
   ➔ [4] L3 & Firewall (OPNsense VM 101: 192.168.1.5 — VLAN kuralları, Alias, NAT, CrowdSec)
   ➔ [5] Kenar & Tünel (Cloudflare Edge WAF/SSL veya cloudflared Zero Trust Tunnel)
-  ➔ [6] Ters Vekil (NPM CT 106: 10.10.10.106 veya NPMplus CT 104: 10.10.10.120 + CrowdSec Bouncer)
+  ➔ [6] Ters Vekil (NPM CT 106: 10.20.20.106 veya NPMplus CT 104: 10.20.20.120 + CrowdSec Bouncer)
   ➔ [7] Hedef Servis (VLAN 10/20/30/40 içindeki hedef VM/LXC portu ve systemd/Docker servisi)
 ```
 
@@ -44,7 +43,7 @@ Bir servis açılmadığında körlemesine aramak yerine hatayı şu **7 durak**
 | **`ENOTFOUND` / `NXDOMAIN` / `ERR_NAME_NOT_RESOLVED`** | AdGuard blokajı, OPNsense Unbound Split DNS eksikliği, yerel DNS cache veya yanlış resolver | `nslookup <domain> 10.40.40.109` ve `nslookup <domain> 192.168.1.5` (AdGuard Query Log kontrolü) |
 | **`ECONNREFUSED`** | Hedef VM/LXC kapalı (ör. uyku modundaki `CT 100` / `VM 102`), servis çökmüş veya yanlış port | `pct status <ID>` / `qm status <ID>`, hedef içinde `ss -tulpn`, `systemctl status <servis>` |
 | **`ETIMEDOUT` / `ECONNRESET`** | OPNsense VLAN arası `Block IC_AGLAR` kuralı, eksik alias, CrowdSec IP banı, yanlış VLAN tag (Switch/vmbr2) | OPNsense `Firewall -> Log Files -> Live View` (hedef/kaynak IP filtrele), `cscli decisions list`, `nc -zv -w 3 <IP> <PORT>` |
-| **`HTTP 502 / 503 / 504` (Bad Gateway / Timeout)** | NPM/NPMplus upstream IP/port uyumsuzluğu (`10.10.10.105` vs `.106`/`.120`), Cloudflare Tunnel kopması veya backend uyuyor | NPM/NPMplus container logu, `cloudflared` servis durumu, proxy üzerinden `curl -Iv http://<backend-ip>:<port>` |
+| **`HTTP 502 / 503 / 504` (Bad Gateway / Timeout)** | NPM/NPMplus upstream IP/port uyumsuzluğu (`10.20.20.105` vs `.106`/`.120`), Cloudflare Tunnel kopması veya backend uyuyor | NPM/NPMplus container logu, `cloudflared` servis durumu, proxy üzerinden `curl -Iv http://<backend-ip>:<port>` |
 | **`CERT_HAS_EXPIRED` / `UNABLE_TO_VERIFY_LEAF_SIGNATURE` / `SSL_ERROR`** | Let's Encrypt yenileme hatası, Cloudflare SSL modu uyumsuzluğu (`Flexible` vs `Full Strict`), yanlış saat (NTP) | `openssl s_client -connect <host>:443 -servername <host> < /dev/null 2>/dev/null \| openssl x509 -noout -dates -issuer -subject` |
 | **İç Ağdan Açılmıyor, Dışarıdan Açılıyor (veya tersi)** | Split DNS / Host Override eksikliği veya NAT Reflection (Hairpin NAT) sorunu | İçeriden `dig +short <domain>` (dış IP mi iç IP mi dönüyor?); Unbound Host Override kontrolü |
 | **Git / Docker / Paket Yöneticisi Zaman Aşımı** | Yerel proxy ortam değişkeni (`HTTP_PROXY`), MTU/PPPoE parçalanması (MSS clamping), IPv6 fallback veya AdGuard engeli | `env \| grep -i proxy`, `curl -4 -Iv <url>` vs `curl -6 -Iv <url>`, `ping -M do -s 1464 <hedef>` |

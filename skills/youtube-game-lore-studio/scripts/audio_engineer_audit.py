@@ -8,7 +8,12 @@ Analyzes recorded voice for:
 - Dynamic Range (LRA)
 Produces:
 1. Studio Master Verdict: ONAY, SARTLI_KABUL, or REDDET with specific acoustic coaching.
-2. Mastered Broadcast Polish (De-noise, Warmth EQ, Compressor, -14 LUFS Broadcast Normalization).
+2. Mastered Broadcast Polish (75Hz HPF, De-noise, Warmth EQ, Compressor, -14 LUFS / -1.5 dBTP).
+
+Supports both CLI conventions:
+  python audio_engineer_audit.py "raw.wav" --master
+  python audio_engineer_audit.py --input "raw.wav" --output "mastered.wav"
+  python audio_engineer_audit.py --input "raw.wav" --audit-only
 """
 
 import os
@@ -18,16 +23,19 @@ import subprocess
 import re
 import argparse
 
+
 def analyze_audio(file_path):
     if not os.path.exists(file_path):
         return {"error": f"File not found: {file_path}"}
+
+    null_sink = "NUL" if os.name == "nt" else "/dev/null"
 
     # 1. Volume detect filter
     cmd_vol = [
         "ffmpeg", "-i", file_path,
         "-af", "volumedetect",
         "-vn", "-sn", "-dn",
-        "-f", "null", "NUL"
+        "-f", "null", null_sink
     ]
     res_vol = subprocess.run(cmd_vol, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="ignore")
     vol_out = res_vol.stderr
@@ -46,7 +54,7 @@ def analyze_audio(file_path):
         "ffmpeg", "-i", file_path,
         "-af", "ebur128=framelog=verbose",
         "-vn", "-sn", "-dn",
-        "-f", "null", "NUL"
+        "-f", "null", null_sink
     ]
     res_ebu = subprocess.run(cmd_ebu, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="ignore")
     ebu_out = res_ebu.stderr
@@ -69,20 +77,17 @@ def analyze_audio(file_path):
     issues = []
     verdict = "ONAY"
 
-    # Clipping
     if max_vol is not None and max_vol >= -0.3:
-        issues.append("🔴 SES ÇATLAMASI (Clipping): Mikrofona çok bağırmışsın veya mikrofona çok yakın durmuşsun. Sesin dijital tepe noktasına çarpmış ve bozulmuş.")
+        issues.append("[REDDET] SES CATLAMASI (Clipping >= -0.3 dBFS): Mikrofona cok yakin/yuksek konusulmus; mesafeyi 15-20 cm ve 45 dereceye al.")
         verdict = "REDDET"
 
-    # Too Quiet
     if mean_vol is not None and mean_vol < -35.0:
-        issues.append("🟡 ÇOK KISIK SES: Ses seviyesi çok düşük kaydedilmiş. Sesi açtığımızda dip gürültüsü ve hışırtı yükselecektir. Mikrofona biraz daha yaklaşmalısın.")
+        issues.append("[UYARI] COK KISIK SES (< -35 dB): Ses cok dusuk kaydedilmis; dip gurultusu artabilir. Mikrofona biraz yaklas.")
         if verdict != "REDDET":
             verdict = "SARTLI_KABUL"
 
-    # High Dynamic Range (Uneven volume)
     if lra is not None and lra > 14.0:
-        issues.append("🟡 DALGALI SES (Düzensiz Mesafe): Bazı kelimeler çok fısıltılı, bazıları ani yükselmiş. Telefonu ağzına sabit mesafede tutmalısın.")
+        issues.append("[UYARI] DALGALI DINAMIK ARALIK (LRA > 14 LU): Ses mesafesi degisken; mikrofonu sabit tut.")
         if verdict != "REDDET":
             verdict = "SARTLI_KABUL"
 
@@ -97,14 +102,15 @@ def analyze_audio(file_path):
         "issues": issues
     }
 
+
 def master_audio(input_path, output_path):
     """
-    Applies standard broadcast mastering DSP chain:
-    - Highpass 75Hz (kills low rumble)
-    - Gentle de-hiss / noise gate
-    - Warmth vocal EQ (+2.5dB @ 130Hz, -2dB @ 400Hz boxiness, +1.5dB @ 3.5kHz clarity)
+    Applies unified Gece Lore broadcast mastering DSP chain:
+    - Highpass 75Hz (kills rumble/desk vibration)
+    - Spectral de-noise (afftdn)
+    - Warmth vocal EQ (+2.5dB @ 130Hz, -2.0dB @ 400Hz boxiness cut, +1.5dB @ 3.5kHz clarity)
     - Dynamic compressor
-    - EBU R128 Broadcast Normalization (-14 LUFS)
+    - EBU R128 Broadcast Normalization (-14 LUFS, -1.5 dBTP)
     """
     filter_chain = (
         "highpass=f=75,"
@@ -116,26 +122,48 @@ def master_audio(input_path, output_path):
         "loudnorm=I=-14:TP=-1.5:LRA=10"
     )
 
-    cmd = [
-        "ffmpeg", "-y", "-i", input_path,
-        "-af", filter_chain,
-        "-b:a", "192k",
-        output_path
-    ]
-    subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8")
+    out_dir = os.path.dirname(os.path.abspath(output_path))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+
+    ext = os.path.splitext(output_path)[1].lower()
+    cmd = ["ffmpeg", "-y", "-i", input_path, "-af", filter_chain]
+    if ext == ".wav":
+        cmd.extend(["-c:a", "pcm_s16le", "-ar", "48000", output_path])
+    else:
+        cmd.extend(["-b:a", "192k", output_path])
+
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="ignore")
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg mastering failed:\n{res.stderr[-1000:]}")
     return output_path
 
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Studio Master Audio Engineer Audit")
-    parser.add_argument("file", help="Path to audio file to audit")
-    parser.add_argument("--master", action="store_true", help="Also generate mastered version")
+    parser = argparse.ArgumentParser(description="Gece Lore Studio Master Audio Engineer Audit & Mastering")
+    parser.add_argument("file", nargs="?", help="Positional path to audio file to audit")
+    parser.add_argument("--input", dest="input_file", help="Path to raw audio file (alias for positional file)")
+    parser.add_argument("--output", dest="output_file", help="Path to mastered output file (triggers mastering)")
+    parser.add_argument("--master", action="store_true", help="Generate mastered version alongside input")
+    parser.add_argument("--audit-only", action="store_true", help="Run acoustic audit only, do not master")
     args = parser.parse_args()
 
-    report = analyze_audio(args.file)
+    target_input = args.input_file or args.file
+    if not target_input:
+        parser.error("Provide an input audio path via positional argument or --input.")
+
+    report = analyze_audio(target_input)
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
-    if args.master:
-        base, ext = os.path.splitext(args.file)
-        out = f"{base}_mastered.mp3"
-        master_audio(args.file, out)
+    if "error" in report:
+        sys.exit(1)
+
+    should_master = (not args.audit_only) and (args.master or bool(args.output_file))
+    if should_master:
+        if args.output_file:
+            out = args.output_file
+        else:
+            base, _ = os.path.splitext(target_input)
+            out = f"{base}_mastered.mp3"
+        master_audio(target_input, out)
         print(f"\n[MASTERED FILE GENERATED]: {out}")

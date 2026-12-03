@@ -50,3 +50,13 @@ Bu sayede:
 1. Benim hiçbir şeyi kafamdan uydurmadığımı,
 2. Hangi sahnenin hangi resmi kitaptan/oyun içi metinden alındığını,
 3. İstediğin cümlenin kaynağını verdiğim linkten 2 saniyede doğrulayabileceğini bizzat göreceksin.
+
+---
+
+## 4. Görsel Kanon & Orijinal Karakter Referans Protokolü (`assets/canon_refs/`)
+
+Metin kanonuna sadık kalmak tek başına yetmez; videoda görünen karakterlerin ve ikonik nesnelerin de **orijinal evrene birebir sadık** olması zorunludur (Kural 13):
+
+1. **Kafadan Uydurma Karakter Yasağı:** Ana karakterler (yüz, saç, kıyafet, kılıç, ikonik siluet) asla referanssız saf metin promptu (`txt2img`) ile jenerik/uydurma tiplere dönüştürülemez.
+2. **Orijinal Referans Klasörü (`assets/canon_refs/`):** Senaryo onayından hemen sonra resmi wiki, sanat kitabı (artbook) veya yapımcı resmi görsellerinden her ana karakter/mekan için onaylı referans görselleri toplanır ve `LORE_KANIT_VE_KAYNAKCA.md` dosyasına kaynak linkleriyle eklenir.
+3. **Referans Kilitli Üretim:** Karakter içeren sahneler bu resmi referans görselleri girdi olarak verilerek (`gemini-nano-banana-2.1` çoklu referans kilidi, `kling-ai` Elements veya ComfyUI IP-Adapter/Redux/ControlNet) üretilir; kullanıcı ilk 2–3 karakter pilot karesini onaylamadan toplu sahne üretimine geçilmez.
