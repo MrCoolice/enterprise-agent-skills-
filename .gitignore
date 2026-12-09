@@ -11,6 +11,8 @@ token.json
 
 token_*.json
 client_secret*.json
+*.expired
+token.json*
 .env
 __pycache__/
 *.pyc

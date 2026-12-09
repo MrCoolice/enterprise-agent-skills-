@@ -92,9 +92,10 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
      *"Bu videonun ilk 30 saniyesinde izleyiciyi ekrana kilitleyen kanca cumlesi neydi? Hangi gerilimi kurdu, hangi merak acigini acti?"*
    - Gece Lore icin bu kancadan DAHA GUCLU ve `hook_scorer.py` testinden >=85 alan ozgun giris kancasi yazilir ve kullaniciya onaylatilir.
 3. **Senaryo & Sahne Plani (`SENARYO.md` + `scenes.json`):** Onaylanan kanca uzerine 1.800-2.200 kelimelik 4 perdeli kurgu yazilir.
+3.5. **ZORUNLU KAPI — Üretim-Öncesi Virality & Retansiyon Denetimi (`youtube-virality-gate`):** `script_retention_linter.py` çalıştırılır (`--mode long|short`); **`SHIP`** almadan TTS veya GPU render başlatılmaz. Ayrıca `AGENTS.md` Kural 12 gereği ajan senaryoya en uygun **2–3 görsel stili** (3D IMAX, Çizgi Roman/Spider-Verse, Noir, Arşiv, Vektör, Claymation) gerekçesiyle önerir.
 4. **Seslendirme & -14 LUFS Mastering (`mastered_ses.mp3`):** Kullanici kendi sesiyle kayit alabilir veya `scripts/tts_narrator_engine.py` uzerinden 3 motorla otonom Turkce seslendirme uretilebilir (`--engine chatterbox` yerel RTX 4070 MIT lisansli 5-10 sn ses klonlama, `--engine gemini` Google `gemini-3.8-flash-tts`, `--engine edge` Microsoft Neural `tr-TR-AhmetNeural`/`EmelNeural`). `audio_engineer_audit.py` veya `--master` bayragi ile dip gurultu temizlenir, `-14.0 LUFS / -1.5 dBTP` standardi saglanir.
 5. **ZORUNLU KAPI - Coklu Sahne Gorsel Uretimi (`assets/scene_01.jpg`..`N` + `scene_XX_shorts.jpg`):**
-   - Tum sahne gorselleri yerel RTX 4070 ComfyUI'da uretilip diskte dogrulanmadan video renderina gecilmez.
+   - Tum sahne gorselleri yerel RTX 4070 ComfyUI'da uretilip diskte dogrulanmadan video renderina gecilmez. Dinamik karakter veya çizgi roman stili seçildiyse `comic-animation-studio` (`FLUX.1 Kontext` karakter kilidi → `Wan 2.2` → `RealESRGAN Anime 4x`) hattı kullanılır.
 6. **Dogrudan GPU Final Video Render (`scripts/render_video_engine.py`):**
    ```powershell
    python "C:\Projects\enterprise-agent-skills\skills\youtube-game-lore-studio\scripts\render_video_engine.py" `
@@ -103,6 +104,7 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
      --output "Bolum_Adi_16x9.mp4"
    ```
    Dikey Shorts cikti icin `--shorts` bayragi ile 9:16 gorsel listesi kullanilir. Tum komutlari ajan kendisi calistirir; kullanicidan terminal komutu calistirmasi istenmez.
+6.5. **Yerel Video-to-SFX Foley & Final Mastering (`local-foley-music-studio`):** Aksiyon, 3D ve animasyon sahnelerinde yerel RTX 4070 `mmaudio_foley_engine.py` ile sahneye senkron Foley SFX eklenir, `-14 LUFS / -1.5 dBTP` mastering ve `showspectrumpic` spektrogram QA ile doğrulanır.
 
 ---
 
@@ -112,9 +114,10 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
 | :--- | :--- | :--- |
 | **1. Rakip & Trend Madenciligi** | `baoyu-youtube-transcript` + `scripts/trend_topic_scout.py` | Rakip outlier transkript, bolum ve kanca analizi |
 | **2. Uzun Form & Kanca Mimarisi** | `youtube-long-form` + `hook-writer` + `scripts/hook_scorer.py` | CHAIN cercevesi, ilk 30-45 sn drop-off korumasi, Binge Loop |
+| **2.5. Üretim-Öncesi Virality Kapısı** | `youtube-virality-gate` (`script_retention_linter.py`) | 8-kapılı `SHIP / FIX / KILL`, 0-10s vaat yankısı, Ama/Bu Yüzden ve 3/6. dk pivot denetimi |
 | **3. Shorts & Sosyal Paketleme** | `youtube-shorts` + `gece-lore-social-engine` | 1 uzun -> 3 dikey Shorts (Pzt/Car/Cmt 20:30), Reels/Story/1:1 kapak |
 | **4. YouTube SEO & AI Atif** | `youtube-seo` + `youtube-metadata-seo-optimizer` + `ai-seo` | <= 60 karakter Turkce baslik, FSEK m.35 aciklama, AI Overviews uyumu |
 | **5. Kapak Tasarimi (CTR)** | `thumbnail-design` + `scripts/title_thumb_linter.py` | CLICK & 60-30-10 kontrast, Native Studio Test & Compare |
-| **6. Seslendirme, Vokal & SFX Mastering** | `scripts/tts_narrator_engine.py` (`chatterbox` RTX 4070 / `gemini-3.8-flash-tts` / `edge-tts`) + `audio-mastering-engineer` + `gece-lore-sfx-designer` | Yerel/bulut Turkce TTS + 75Hz HPF, +2.5dB@130Hz, -2dB@400Hz, +1.5dB@3.5kHz, -14 LUFS / -1.5 dBTP |
-| **7. 3D, Fizik & GPU Render** | `youtube-ai-video-prompt-templates` + `cinematic-physics-previz-engine` + `blender-*` + `ffmpeg` + `remotion-best-practices` | RTX 4070 yerel ComfyUI/Blender/NVENC final MP4 (CapCut opsiyonel) |
-| **8. Canli Kanal Analitigi** | `youtube-analytics-auditor` (`yt_analytics_engine.py` v2) | Otomatik `.env` + `uploadsPlaylist` video taramasi + OAuth Studio metrikleri |
+| **6. Seslendirme, Vokal & SFX Mastering** | `scripts/tts_narrator_engine.py` (`gemini-3.8-flash-tts` / `chatterbox` RTX 4070) + `audio-mastering-engineer` + `local-foley-music-studio` (`mmaudio_foley_engine.py`) + `gece-lore-sfx-designer` | Bulut/yerel Turkce TTS (`edge-tts` yasak) + Video-to-SFX Foley + -14 LUFS / -1.5 dBTP |
+| **7. 3D, Çizgi Roman & GPU Render** | `comic-animation-studio` (`FLUX.1 Kontext` + `RealESRGAN Anime 4x`) + `blender-asset-cinema` + `remotion-motion-cinema` + `youtube-ai-video-prompt-templates` + `cinematic-physics-previz-engine` + `ffmpeg` | RTX 4070 yerel ComfyUI/Wan 2.2/Blender/Remotion/NVENC final MP4 |
+| **8. Canli Kanal Analitigi** | `youtube-analytics-auditor` (`yt_analytics_engine.py` v2) | Otomatik `.env` + `uploadsPlaylist` video taramasi + OAuth Studio metrikleri + Double Down (`2x+`) & Comments-to-Ideas |

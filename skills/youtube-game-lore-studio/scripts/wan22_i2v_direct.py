@@ -66,6 +66,7 @@ def main():
 
     import asyncio
     import torch
+    torch.set_grad_enabled(False)
     import nodes
     import comfy.model_management
 
@@ -154,7 +155,7 @@ def main():
         print(f"[WAN 2.2 DIRECT] Saving {frame_count} frames to disk...", flush=True)
         frame_files = []
         for i in range(frame_count):
-            frame_arr = (decoded[i].cpu().numpy() * 255.0).clip(0, 255).astype(np.uint8)
+            frame_arr = (decoded[i].detach().cpu().numpy() * 255.0).clip(0, 255).astype(np.uint8)
             frame_path = os.path.join(temp_dir, f"frame_{i:05d}.png")
             Image.fromarray(frame_arr).save(frame_path)
             frame_files.append(frame_path)

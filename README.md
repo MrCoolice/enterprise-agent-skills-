@@ -25,7 +25,7 @@
 ## 🇬🇧 English
 
 ### 1. What is this repository? (WHAT)
-**Enterprise Agent Skills** is an open-source, modular collection of **26 battle-tested agent skills** engineered for autonomous AI agents (**Google Antigravity**, **Claude Code**, **Cursor**, and CLI-based LLMs). 
+**Enterprise Agent Skills** is an open-source, modular collection of **66 battle-tested agent skills** engineered for autonomous AI agents (**Google Antigravity**, **Claude Code**, **Cursor**, and CLI-based LLMs). 
 
 Instead of dumping massive, monolithic prompts into your AI chats, an **Agent Skill** is a structured, on-demand operational playbook (`SKILL.md`). It provides the AI agent with domain-specific knowledge, exact command execution recipes, safety boundaries, and validation checklists only when the specific task is triggered.
 
@@ -105,7 +105,7 @@ Once installed, your agent automatically detects and triggers the skills based o
 ## 🇩🇪 Deutsch
 
 ### 1. Was ist dieses Repository? (WAS)
-**Enterprise Agent Skills** ist eine quelloffene, modulare Sammlung von **26 praxiserprobten Agent-Fähigkeiten (Skills)**, entwickelt für autonome KI-Coding-Agenten (**Google Antigravity**, **Claude Code**, **Cursor** und LLM-Terminals).
+**Enterprise Agent Skills** ist eine quelloffene, modulare Sammlung von **66 praxiserprobten Agent-Fähigkeiten (Skills)**, entwickelt für autonome KI-Coding-Agenten (**Google Antigravity**, **Claude Code**, **Cursor** und LLM-Terminals).
 
 Anstatt riesige, unübersichtliche System-Prompts in den KI-Kontext zu laden, ist ein **Agent Skill** ein strukturiertes, bedarfsgesteuertes Playbook (`SKILL.md`). Es versorgt den KI-Agenten genau dann mit Fachwissen, Befehlsfolgen, Sicherheitsregeln und Checklisten, wenn die jeweilige Aufgabe anfällt.
 
@@ -177,7 +177,7 @@ npx degit MrCoolice/enterprise-agent-skills-/skills/opnsense-proxmox-secops ~/.g
 ## 🇹🇷 Türkçe
 
 ### 1. Bu Depo Nedir? (NE)
-**Enterprise Agent Skills**, otonom yapay zeka ajanları (**Google Antigravity**, **Claude Code**, **Cursor**) ve komut satırı LLM sistemleri için geliştirilmiş, kurumsal düzeyde **26 modüler ajanik beceri (Agent Skill)** içeren açık kaynaklı bir kütüphanedir.
+**Enterprise Agent Skills**, otonom yapay zeka ajanları (**Google Antigravity**, **Claude Code**, **Cursor**) ve komut satırı LLM sistemleri için geliştirilmiş, kurumsal düzeyde **66 modüler ajanik beceri (Agent Skill)** içeren açık kaynaklı bir kütüphanedir.
 
 Yapay zekaya her seferinde yüzlerce satırlık genel kural metinleri (prompt) yapıştırmak yerine, **Agent Skill** mimarisi ajana sadece ihtiyaç anında çağrılan yapılandırılmış bir işletim rehberi (`SKILL.md`) sunar.
 
@@ -254,7 +254,7 @@ Kurulum tamamlandıktan sonra ajana doğrudan görevinizi söylemeniz yeterlidir
 
 ---
 
-## 📋 44 Skills Directory / Beceri Dizini / Fähigkeiten-Katalog
+## 📋 66 Skills Directory / Beceri Dizini / Fähigkeiten-Katalog
 
 | Skill Name | 🇬🇧 English Description | 🇩🇪 Deutsche Beschreibung | 🇹🇷 Türkçe Açıklama |
 | :--- | :--- | :--- | :--- |
@@ -289,7 +289,7 @@ Kurulum tamamlandıktan sonra ajana doğrudan görevinizi söylemeniz yeterlidir
 
 ## 🎮 Command & Trigger Cheat Sheet (Komut ve İstek Sözlüğü)
 For the complete list of exact trigger prompts and multi-agent syntax (Google Antigravity, Claude Code, Cursor), see:  
-👉 **[COMMANDS.md](COMMANDS.md)** — *Full copy-pasteable prompt triggers for all 26 skills in Turkish, English, and German.*
+👉 **[COMMANDS.md](COMMANDS.md)** — *Full copy-pasteable prompt triggers for all 66 skills in Turkish, English, and German.*
 
 ---
 
@@ -369,6 +369,9 @@ Released under the [MIT License](LICENSE).
 | `blender-asset-cinema` | 3D & Cinema | Photorealistic Blender 5.3 (OptiX) pipeline using Poly Haven/Sketchfab MCP assets, AgX, and live `look` QA (forbids primitive-cube modeling). | blender cinema, poly haven, sketchfab, agx, 3d animation |
 | `remotion-motion-cinema` | Motion Graphics & Maps | Vox/Johnny Harris documentary & viral Shorts motion graphics in Remotion (`MapLibre 3D`, `CesiumJS 3D`, tactile parchment highlights, infinite loops). | remotion cinema, 3d map flyover, maplibre, cesiumjs, kinetic typography |
 | `official-archive-media` | Documentary Media & Licensing | Verified Public Domain (DOJ/FBI/NASA/Wikimedia/Met CC0) + Pixabay 4K stock hunter with `SOURCES_LICENSE.json`, 2026 clip quotas, and mandatory Vision QA. | public domain archive, pixabay 4k, sources license, vision qa |
+| `youtube-virality-gate` | YouTube Retention & QA | Pre-production 8-gate `SHIP / FIX / KILL` virality audit combining MrBeast 1/3/6-min pivots, Paddy Galloway CCN, But/Therefore flow, and local Turkish `script_retention_linter.py`. | virality gate, retention linter, mrbeast rules, ship fix kill |
+| `local-foley-music-studio` | Local RTX Audio & Foley | Zero-cost ($0) RTX 4070 video-to-SFX Foley (`MMAudio`) and `-14 LUFS / -1.5 dBTP` broadcast mastering with mandatory spectrogram QA. | foley sfx, mmaudio, video to sound, -14 lufs mastering |
+| `comic-animation-studio` | Stylized Comic Animation | Zero-cost ($0) RTX 4070 comic/Spider-Verse/DC Noir animation pipeline (`FLUX.1 Kontext` character lock -> SDXL -> `Wan 2.2` -> `RealESRGAN Anime 4x` -> `MMAudio` -> Gemini Flash TTS). | spider-verse animation, flux kontext, comic animation, realESRGAN 4x |
 
 > **2026 Token Efficiency Update:** All `SKILL.md` YAML descriptions have been compressed (`-36.2%` per-turn context overhead) and large skill bodies split into on-demand `references/full_reference.md` files (`-29.8%` total token footprint) using local Ollama (`qwen2.5-coder:14b`).
 

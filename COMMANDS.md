@@ -1,6 +1,6 @@
 # 🎮 Agent Commands & Prompt Trigger Cheat Sheet (Komut ve İstek Sözlüğü)
 
-This document provides exact, copy-pasteable prompt triggers and command syntax for all **44 Enterprise Agent Skills** across different AI Agent platforms (**Google Antigravity**, **Claude Code**, **Cursor / Windsurf**).
+This document provides exact, copy-pasteable prompt triggers and command syntax for all **66 Enterprise Agent Skills** across different AI Agent platforms (**Google Antigravity**, **Claude Code**, **Cursor / Windsurf**).
 
 ---
 
@@ -27,7 +27,7 @@ This document provides exact, copy-pasteable prompt triggers and command syntax 
 
 ---
 
-## 📋 Complete 44 Skills Trigger Prompt Matrix
+## 📋 Complete 66 Skills Trigger Prompt Matrix
 
 | Skill Name | 🇹🇷 Türkçe İstek / Komut Örneği | 🇬🇧 English Trigger Command / Prompt | 🇩🇪 Deutscher Befehl / Prompt-Beispiel |
 | :--- | :--- | :--- | :--- |
@@ -58,6 +58,9 @@ This document provides exact, copy-pasteable prompt triggers and command syntax 
 | **`founder-gtm-growth-council`** | `founder-gtm-growth-council: yeni SaaS fikrimi 4 rollü icra kurulu bakış açısıyla eleştir ve MVP kapsamını belirle.` | `founder-gtm-growth-council: stress-test my new product idea with the 4-role executive board and scope the MVP.` | `founder-gtm-growth-council: validiere meine Produktidee mit dem 4-Rollen-Vorstand und definiere das MVP.` |
 | **`str-revenue-listing-master`** | `str-revenue-listing-master: Airbnb ve Booking.com komisyon paritesini hesapla ve rakip gecelik fiyat kıyaslaması yap.` | `str-revenue-listing-master: benchmark competitor nightly rates, calculate OTA commission parity, and optimize listing copy.` | `str-revenue-listing-master: analysiere Mitbewerber-Übernachtungspreise und berechne OTA-Provisionsparität.` |
 | **`steam-library-assistant`** | `steam-library-assistant: Steam kütüphanemi analiz et, en çok oynanan oyunları listele ve diskler arası oyun taşıma betiği oluştur.` | `steam-library-assistant: analyze my Steam library stats, find co-op matches, and generate a local disk transfer script.` | `steam-library-assistant: analysiere meine Steam-Bibliothek und generiere ein Skript für den lokalen Spieletransfer.` |
+| **`youtube-virality-gate`** | `youtube-virality-gate: bu senaryoyu ve başlık-kapak çiftini 8 kapılı SHIP/FIX/KILL denetiminden ve Türkçe retention linter'dan geçir.` | `youtube-virality-gate: audit this script and title/thumbnail package through the 8-gate SHIP/FIX/KILL retention linter.` | `youtube-virality-gate: prüfe dieses Skript und Titel-Thumbnail-Paket durch das 8-stufige SHIP/FIX/KILL Retention-Audit.` |
+| **`local-foley-music-studio`** | `local-foley-music-studio: bu sessiz 3D/aksiyon videosuna yerel RTX 4070 MMAudio ile senkron Foley ses efekti ekle ve -14 LUFS mastering uygula.` | `local-foley-music-studio: synthesize frame-synced Foley SFX for this silent video using local RTX 4070 MMAudio and master to -14 LUFS.` | `local-foley-music-studio: generiere bildsynchrone Foley-SFX mit lokalem RTX 4070 MMAudio und mastere auf -14 LUFS.` |
+| **`comic-animation-studio`** | `comic-animation-studio: karakteri FLUX.1 Kontext ile kilitle, Spider-Verse tarzında Wan 2.2 animasyon ve RealESRGAN 4x upscale ile 1080p MP4 üret.` | `comic-animation-studio: lock character consistency with FLUX.1 Kontext, animate in Spider-Verse style with Wan 2.2, and upscale 4x via RealESRGAN.` | `comic-animation-studio: fixiere den Charakter mit FLUX.1 Kontext, animiere im Spider-Verse-Stil mit Wan 2.2 und skaliere 4x per RealESRGAN.` |
 
 ---
 

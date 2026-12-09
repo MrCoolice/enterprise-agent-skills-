@@ -27,8 +27,8 @@ Gece Lore kanalının performans analizlerini, izleyici elde tutma (audience ret
 * **Nasıl Alınır:**
   1. **APIs & Services > Credentials (Kimlik Bilgileri)** sekmesine gidin.
   2. Üstteki **"+ Create Credentials"** butonuna basıp **"API key"** seçeneğini seçin.
-  3. Ekranda çıkan anahtarı kopyalayın (Örn: `YOUR_GOOGLE_API_KEY`).
-  4. Bunu `C:\Projects\enterprise-agent-skills\skills\youtube-analytics-auditor\.env` içine `YOUTUBE_API_KEY=YOUR_GOOGLE_API_KEY` olarak kaydedin.
+  3. Ekranda çıkan anahtarı kopyalayın (Örn: `AIzaSy...`).
+  4. Bunu `C:\Projects\enterprise-agent-skills\skills\youtube-analytics-auditor\.env` içine `YOUTUBE_API_KEY=AIzaSy...` olarak kaydedin.
 
 ### Senaryo B: Derin YouTube Studio Analitiği (OAuth 2.0 Client ID)
 * **Kullanım Amacı:** Kanal sahibi gizli verilerini (CTR / Tıklama Oranı, İzleyici Terk Noktaları / Retention Curves, Shorts Feed Geçiş Oranları) okumak.

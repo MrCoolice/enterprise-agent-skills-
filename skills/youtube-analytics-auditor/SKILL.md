@@ -57,3 +57,12 @@ python C:\Projects\enterprise-agent-skills\skills\youtube-analytics-auditor\scri
 * **Thumbnail CTR (Impressions to Clicks):**
   * Target: `> 5.5% CTR`
   * Action if `< 4.0%`: Replace thumbnail with high-contrast character focal point (e.g. glowing eyes, dark atmospheric silhouette) and refine title.
+
+---
+
+## 4. İlk 1.000 Abone / 4.000 Saat Büyüme Protokolü (Alt-Niş + *Double Down* + Yorum Madenciliği)
+
+* **Alt-Niş Kümeleme (Topical Authority):** Yeni kanallarda geniş genel başlıklar yerine dar alt-niş kümeleri hedeflenir; algoritma izleyici profilini hızlı çözer (`@gecelore`: kozmik uyku & karanlık antik mitoloji; `@golgesiber`: gerçek siber saldırı hikâyeleri & telefon gizliliği).
+* **Son 28 Gün Kazananını Çoğaltma (*Double Down on Winners*):** Haftalık raporda son 28 günde kanal medyan izlenmesini **`>= 2.0x`** geçen her video **`DOUBLE-DOWN WINNER`** olarak işaretlenir. Yeni alakasız konseptlere atlamak yerine hemen o kazanan videonun **2–3 kardeş bölümü / yan açısı** üretilir.
+* **CTR Hacim Şerhi:** Sabit `%7+` CTR yerine CTR mutlaka **gösterim hacmi + AVD + Oturum Katkısı** ile birlikte değerlendirilir (5K gösterimde `%7` normal, 500K soğuk ana sayfa gösteriminde `%4–5` CTR bile yüksek performanstır).
+* **Yorumdan Fikir Madenciliği (*Comments-to-Ideas*):** En çok izlenen videoların yorumlarındaki tekrar eden izleyici soruları ve itirazları haftalık rapora **"Organik Talep Kanıtlı 5 Yeni Fikir"** olarak çıkarılır.
