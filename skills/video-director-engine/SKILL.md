@@ -26,7 +26,7 @@ Bu beceri; **GölgeSiber**, **Dalaman Airport Suites** ve **Oyun Projeleri** iç
 4. **YASAK: Python Pillow (PIL) İlkel Çizimleri:**
    * Python Pillow ile kutu çizip metin basmak ilkeldir ve GPU filtrelerini desteklemez. Tüm sahneler modern CSS (Tailwind, Glassmorphism), SVG vektörleri, Three.js ve Remotion React bileşenleriyle oluşturulmalıdır.
 5. **YASAK: Sabit Blok Altyazılar & Yavaş Tempo:**
-   * Konuşmanın tamamını altta 3 satır sabit metin olarak göstermek yasaktır. Altyazı **Kinetik (Word-by-Word)** olmak, Safe Zone içinde kalmak ve ses temposu **170–200 WPM** (sıfır ölü boşluk) bandında akmak zorundadır.
+   * Konuşmanın tamamını altta 3 satır sabit metin olarak göstermek yasaktır. Altyazı **Kinetik (Word-by-Word)** olmak, Safe Zone içinde kalmak ve Türkçe doğal anlatımda **115–145 kelime/dakika** *(İngilizce 170–200 WPM eşdeğeri, max `atempo 1.15x`, sıfır ölü boşluk)* bandında akmak zorundadır.
 
 ---
 
@@ -101,6 +101,7 @@ Bu beceri; **GölgeSiber**, **Dalaman Airport Suites** ve **Oyun Projeleri** iç
 5. **SVG & Lucide Vektör Motoru:** Emojileri bozuk karakter kutularından `[]` kurtaran saf vektör ikon katmanı.
 6. **Whisper / Edge-TTS & Resmi `elevenlabs/skills` Ses Motoru:** Milisaniye hassasiyetli `WordBoundary` zaman damgaları; doğal seslendirme (`eleven_v4` TTS veya Edge-TTS), zaman damgalı/konuşmacı ayrımlı transkript (**Scribe STT** / Whisper) ve sahne geçişleri, ortam atmosferi, UI/whoosh vurgu efektleri için **`elevenlabs/skills` (`sound-effects`)** + FFmpeg **`-14 LUFS`** miksaj (ses efekti arka planı konuşmanın `-18` ila `-24 dB` altında tutulur).
 7. **Sıfır Maliyetli Hızlı Faceless Modu (`monu564100/ai-antigravity-video-skill` uyarlaması):** Kullanıcı ücretli API kullanmadan hızlı yüzsüz (faceless) Shorts/Reels istediğinde; **Edge-TTS / Kokoro TTS** (ücretsiz seslendirme) + telifsiz **Pexels/Pixabay B-roll** klipleri + FFmpeg **`-14 LUFS`** ve Bölüm 2'deki **Safe Zone + 2–4 kelimelik kinetik altyazı** kurallarını koruyarak (statik slayt yasağını bozmadan) üretim yap.
+8. **OpenFilm + Yerel `qwen3-vl:8b` Görsel Kurgu & Son Montaj Katmanı:** Remotion, ComfyUI ve Wan 2.2'den çıkan ham sahneler `C:\Projects\GolgeStudio_Work\OpenFilm\Assets\` klasörüne bırakılır; manuel timeline dokunuşları, `webgrs-beat-cut` ritim kesimleri ve görsel ajan QA işlemleri OpenFilm (`http://127.0.0.1:11434/v1` — `qwen3-vl:8b`) üzerinden `$0` maliyetle tamamlanır.
 
 ---
 
@@ -111,7 +112,7 @@ Video render edilmeden önce şu sorulara **"EVET"** denmek zorundadır:
 3. [ ] Altyazılar 2-4 kelimelik dinamik mikro-sayfalar halinde sese göre yaylanarak mı akıyor?
 4. [ ] Harita sahnesi 3D izometrik eğik açıyla (`/map-route` & Vox stili), kameranın aracı takip ettiği ve neon rotanın aktığı şekilde mi kurgulandı?
 5. [ ] Alt 380 piksellik Instagram UI alanı temiz bırakıldı mı?
-6. [ ] Konuşma hızı 170-195 WPM aralığında ve cümle araları ölü boşluksuz (max 0.25s) mu?
+6. [ ] Türkçe konuşma hızı doğal **115–145 kelime/dk** bandında (max `atempo 1.15x`) ve cümle araları ölü boşluksuz (max 0.25s) mu?
 7. [ ] Ham kamera önü (talking-head) kurgusuysa: ses **-14 LUFS** normalize edildi mi ve render öncesi **Kesim Listesi (Cut-List)** kullanıcı onayından geçti mi?
 
 ---

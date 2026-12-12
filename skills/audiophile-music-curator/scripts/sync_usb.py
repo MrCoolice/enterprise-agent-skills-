@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-DEFAULT_NC = r"C:\Users\devops-engineer\Nextcloud\Music"
+DEFAULT_NC = r"C:\Users\MrCoolice\Nextcloud\Music"
 USB_LABEL = "CORSA_MUZIK"
 
 

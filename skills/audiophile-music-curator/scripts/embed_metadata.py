@@ -166,7 +166,7 @@ def process_mp3(path: str):
 
 
 def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\devops-engineer\Nextcloud\Music"
+    target = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\MrCoolice\Nextcloud\Music"
     if not os.path.isdir(target):
         target = os.path.expanduser(r"~\Nextcloud\Music")
 

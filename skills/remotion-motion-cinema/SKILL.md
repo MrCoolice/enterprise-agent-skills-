@@ -24,6 +24,7 @@ Bu skill, Vox, Johnny Harris, Fern ve Lemmino belgesel standartları ile viral s
 - **Spring Physics Live UI:** `damping: 12, stiffness: 100, mass: 0.8` parametreleriyle canlı UI popupları ve güvenli alan içinde word-level elastik altyazı (`@remotion/captions`, max 2-4 kelime/kare).
 - **Seamless Infinite Loop:** Son cümle ve son kare, 00:00 açılış karesine kusursuz bağlanır (APV > %100).
 - **Instagram DM Tetikleyicisi:** "Bunu hemen [X] arkadaşına gönder" doğallığında yüksek paylaşım değeri.
+- **Meta Graph API Kodlama Kilidi (`yuvj420p` Yasak):** Tüm final dikey `video.mp4` ve `story_teaser.mp4` çıktıları Meta transcode hatasını önlemek için `-c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -b:v 6M -maxrate 8M -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart` standardında üretilir.
 
 ## 4. Ses & SFX Senkronizasyonu
 - Her görsel olaya senkron Foley/SFX (`whoosh`, `sub-bass impact`, `UI ping`, `keyboard clack`, `glitch static`, `alarm hum`) eklenir.

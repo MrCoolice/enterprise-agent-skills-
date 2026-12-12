@@ -43,7 +43,7 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
    - Video render asamasina gecmeden ONCE `scenes.json` icindeki her sahne icin yuksek cozunurluklu ozel AI gorselleri (`assets/scene_01.jpg`, `scene_02.jpg`, ... ve Shorts icin 9:16 dikey versiyonlar `scene_01_shorts.jpg`, ...) uretilip diskte dogrulanmak ZORUNDADIR.
    - Tek bir gorselle (placeholder) veya eksik gorsel setiyle video uretimi kesinlikle yasaktir.
    - **Gorsel Motor Oncelik Sirasi (Estetik ve Maliyet Standardi):**
-     1. **Yerel RTX 4070 (ComfyUI / Forge — FLUX.1 Dev GGUF veya SDXL + Sabit Stil LoRA):** Ana uretim motoru (%75-80 sahne, sifir kota, tam stil birligi).
+     1. **Yerel RTX 4070 (FreeVideo `Qwen-Image-2.1-Turbo` + ComfyUI `FLUX.1 Kontext` / SDXL):** Ana uretim motoru (%75-80 sahne, sifir kota, tam stil ve karakter birligi; FreeVideo koprusu: `.agents/skills/ai-video-generation/scripts/freevideo_engine.py --mode image`).
      2. **Gemini API (`GEMINI_API_KEY` / dahili gorsel motoru):** Antik parsomen haritalar, semalar ve yuksek anlamsal kompozisyon isteyen kritik sahneler.
      3. **Harici Yedek API (`fal.ai` / `Pollinations`) ve Cloudflare Workers AI:** Yalnizca hizli taslak veya acil yedek.
    - **4 Altin Sanatsal Kural:** Low-Key Chiaroscuro (karenin en az %60'i derin golge, odak noktasi sicak altin/kehribar), tek ressam dili (eskitilmis yagli boya / karanlik konsept sanati), anitsal olcek icin minik insan siluetleri ve gozu dinlendiren negatif alan (sis/bosluk).
@@ -55,8 +55,9 @@ Bu beceri; oyunlarin (Diablo, StarCraft, Elden Ring, Warhammer, Fallout), kult f
      - `Style:` Sabit sanatsal doku (film greni / yagli boya) + `no text, no watermarks, no logos`
      - `Duration:` Sahne suresi (saniye)
      - `Sound:` FFmpeg ses katmani icin ortam ve foley ipucu (diyalog/muzik haric)
-8. Sifir Pro / Sifir Ucretli Kilit Standardi:
-   - Hicbir uretim adiminda CapCut Pro efekti, harici ucretli video-AI kredisi veya VIP sablon kullanilmaz. Tum hareketlendirme ve kurgu yerel RTX GPU (Blender 2.5D Paralaks + FFmpeg NVENC v2) ile sifir ek maliyetle yapilir.
+8. Sifir Pro / Sifir Ucretli Kilit & FreeVideo Hibrit Oran Standardi:
+   - Hicbir uretim adiminda CapCut Pro efekti, harici ucretli video-AI kredisi veya VIP sablon kullanilmaz. Tum hareketlendirme ve kurgu yerel RTX GPU (**FreeVideo MiniMax H3 + Qwen-Image-2.1 + ACE-Step 1.5** + Blender 2.5D Paralaks + Remotion + FFmpeg NVENC) ile sifir ek maliyetle yapilir.
+   - **Uzun Bolum Hibrit Orani (`%25 / %25 / %50`):** 15-20 dk bolumun tamami AI video basilmaz; ilk 30-40 sn Halo Etkisi, 3. dk / 6. dk pivotlari ve doruklar **FreeVideo (`8-12 Hero klip x 5-8 sn`)**, konsept/karakter kareleri **FreeVideo `Qwen-Image-2.1` / `FLUX.1 Kontext`**, kalan bolumler 2.5D paralaks + arsiv/harita + telifsiz **FreeVideo `ACE-Step 1.5` (`--mode music`)** atmosfer muzigi ile birlestirilir.
 9. Dogrudan Final MP4 Ciktisi (CapCut Bagimsiz):
    - Birincil cikti kanali yerel NVIDIA RTX NVENC GPU render motorudur. Final 16:9 ve 9:16 MP4 dosyalari dogrudan bolum klasorune kaydedilir; kullanicinin CapCut'tan disari aktarma yapmasina gerek kalmaz. CapCut taslagi sadece kullanici ozellikle manuel kurgu isterse opsiyonel olarak uretilir.
 10. Evrene Uyarlanabilir Gorsel Estetik DNA'si (Adaptive Universe Aesthetic):

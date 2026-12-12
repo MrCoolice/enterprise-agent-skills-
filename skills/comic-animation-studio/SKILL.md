@@ -14,8 +14,9 @@ Bu beceri; **12 GB VRAM RTX 4070** üzerinde sıfır bulut kredisiyle (`$0`) **M
 1. **Karakter Kilidi (Zero-Drift):** `ComfyUI-GGUF` (`city96`) + `models\diffusion_models\flux1-kontext-dev-Q4_K_M.gguf` + `clip_l.safetensors` + `t5xxl_fp8_e4m3fn_scaled.safetensors` + `ae.safetensors`
    - Script: `.agents/skills/comic-animation-studio/scripts/flux_kontext_character_lock.py`
 2. **Stil & Keyframe Motoru:** `Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors` + `Psychedelic_Noir__sdxl.safetensors` (veya opsiyonel *Illustrious XL* + *Spider-Verse PDXL* LoRA)
-3. **Hareket Motoru (Wan 2.2 5B):** `.agents/skills/youtube-game-lore-studio/scripts/wan22_i2v_direct.py`
-   - **Kritik Kural:** `torch.set_grad_enabled(False)` zorunlu + `--negative` içinden `"cartoon, anime"` çıkarılmalıdır!
+3. **Hareket Motoru (Wan 2.2 5B veya FreeVideo MiniMax H3 — `$0` Yerel):**
+   - **Wan 2.2 5B:** `.agents/skills/youtube-game-lore-studio/scripts/wan22_i2v_direct.py` (`torch.set_grad_enabled(False)` zorunlu + `--negative` içinden `"cartoon, anime"` çıkarılmalıdır!)
+   - **FreeVideo (ComfyUI `127.0.0.1:8188` — Video + Dahili Ses/Müzik):** `.agents/skills/ai-video-generation/scripts/freevideo_engine.py` (`--first` ile I2V, `--first --last` ile İlk-Son kare geçişi, `--preset reels` / `youtube`). Karakter kilidi alınmış `FLUX.1 Kontext` karelerini doğrudan hareket + atmosfer sesiyle canlandırmak için ikinci `$0` motor olarak kullanılır.
 4. **Çizgi Roman/Anime Keskin 1080p Upscaler:** `models\upscale_models\RealESRGAN_x4plus_anime_6B.pth`
    - Script: `.agents/skills/comic-animation-studio/scripts/upscale_anime_video.py`
 5. **Kare-Senkronlu Foley & Dublaj:** `local-foley-music-studio` (`MMAudio`) + `Google Gemini Flash TTS` (`Charon`, `Fenrir`, `Aoede`)

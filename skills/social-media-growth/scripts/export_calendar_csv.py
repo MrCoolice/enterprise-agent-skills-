@@ -28,7 +28,7 @@ def export_to_csv(posts, output_path="sosyal_medya_takvimi_buffer.csv"):
                 post.get("type", "Reels"),
                 post.get("caption", ""),
                 post.get("hashtags", ""),
-                post.get("link", "https://secops-domain.example.com/links"),
+                post.get("link", "https://golgesiber.com/links"),
                 post.get("visual_note", "")
             ])
             
@@ -48,7 +48,7 @@ def main():
                 "type": "Reels",
                 "caption": "Web siteniz dün gece saldırı aldı mı? İşte hemen kontrol etmeniz gereken 3 kritik sunucu logu...",
                 "hashtags": "#golgesiber #siberguvenlik #datacenter #sunucu #ddos",
-                "link": "https://secops-domain.example.com/links",
+                "link": "https://golgesiber.com/links",
                 "visual_note": "Terminal log akışı, konuşan kişi, hızlı kesmeler"
             },
             {
@@ -58,7 +58,7 @@ def main():
                 "type": "PDF Carousel",
                 "caption": "Bir BT yöneticisinin en büyük kabusu: Yanlış yapılandırılmış güvenlik duvarı. İşte 2026'da şirketlerin yaptığı 5 ölümcül hata.",
                 "hashtags": "#siberguvenlik #btyonetimi #datacenter",
-                "link": "https://secops-domain.example.com/links",
+                "link": "https://golgesiber.com/links",
                 "visual_note": "Koyu lacivert ve neon mavi kurumsal infografik slaytları"
             },
             {
@@ -68,7 +68,7 @@ def main():
                 "type": "Fotoğraf",
                 "caption": "Veri merkezinde 36 saatin özeti ☕ Sunucular ayakta, kahveler taze. Sizin haftanız nasıl geçti?",
                 "hashtags": "#golgesiber #datacenterlife #lifestyle #ofis #girisimcilik",
-                "link": "https://secops-domain.example.com/links",
+                "link": "https://golgesiber.com/links",
                 "visual_note": "Kahve bardağı, arkada yanıp sönen sunucu kabinleri ve sıcak ışık"
             }
         ]

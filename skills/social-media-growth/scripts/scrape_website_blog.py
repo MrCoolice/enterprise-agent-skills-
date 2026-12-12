@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Web Sitesi & Blog Tarayıcı (Omnichannel Content Scraper)
-Bu script, secops-domain.example.com veya müşteri web sitesindeki blog yazılarını, başlıkları
+Bu script, golgesiber.com veya müşteri web sitesindeki blog yazılarını, başlıkları
 ve hizmet sayfalarını tarayarak sosyal medyaya uyarlanacak (repurpose) ham veriyi JSON olarak çıkarır.
 """
 
@@ -60,7 +60,7 @@ def scrape_url(url):
 
 def main():
     if len(sys.argv) < 2:
-        target_url = "https://secops-domain.example.com"
+        target_url = "https://golgesiber.com"
     else:
         target_url = sys.argv[1]
         

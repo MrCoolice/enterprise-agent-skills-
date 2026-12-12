@@ -9,6 +9,46 @@ allowed-tools: Bash(belt *)
 
 # AI Video Generation
 
+## 🏠 Local FreeVideo Engine (`$0` RTX 4070 — Preferred Default)
+
+Before spending cloud credits, use our local **FreeVideo (MiniMax H3 / ComfyUI `http://127.0.0.1:8188`)** bridge for `$0` Text-to-Video, Image-to-Video, First-to-Last Frame Interpolation, and native synced audio/music:
+
+- **Bridge Script:** `.agents/skills/ai-video-generation/scripts/freevideo_engine.py`
+- **Default Output (Nextcloud TBW Safe):** `C:\Projects\GolgeStudio_Work\FreeVideo_Outputs\`
+
+```powershell
+# 1. Health check (verify Video + Image + Music readiness & VRAM)
+C:\Users\MrCoolice\AppData\Local\Programs\Python\Python312\python.exe ".agents/skills/ai-video-generation/scripts/freevideo_engine.py" --check
+
+# 2. Text-to-Video + Audio (Shorts/Reels 9:16, 5s)
+C:\Users\MrCoolice\AppData\Local\Programs\Python\Python312\python.exe ".agents/skills/ai-video-generation/scripts/freevideo_engine.py" --mode video --prompt "Cinematic cyberpunk rain over neon alley, slow push-in" --preset reels --seconds 5
+
+# 3. Image-to-Video / First-to-Last Frame (YouTube 16:9)
+C:\Users\MrCoolice\AppData\Local\Programs\Python\Python312\python.exe ".agents/skills/ai-video-generation/scripts/freevideo_engine.py" --mode video --prompt "Slow atmospheric camera drift, glowing embers" --first "C:\Projects\GolgeStudio_Work\scene_01.png" --preset youtube --seconds 6
+
+# 4. Text-to-Image / Reference Image Edit ($0 Qwen-Image-2.1-Turbo or MiniMax H3 Image)
+C:\Users\MrCoolice\AppData\Local\Programs\Python\Python312\python.exe ".agents/skills/ai-video-generation/scripts/freevideo_engine.py" --mode image --prompt "Dark chiaroscuro ancient observatory at midnight, rim light" --preset youtube
+
+# 5. Royalty-Free Instrumental BGM ($0 ACE-Step 1.5 XL Turbo)
+C:\Users\MrCoolice\AppData\Local\Programs\Python\Python312\python.exe ".agents/skills/ai-video-generation/scripts/freevideo_engine.py" --mode music --music-style ambient --music-mood tense --seconds 20
+```
+
+Presets: `youtube`/`16:9` (`1344x768`), `shorts`/`reels`/`9:16` (`768x1344`), `square` (`1024x1024`), `fast-16:9` (`960x544`), `fast-9:16` (`544x960`). Supports `--ref` (image edit), `--last` (FL2VA), `--continue-from` (video extension), `--fast-mode fast2`, and `--dry-run`.
+
+### 🎬 Mandatory Hybrid Production Pipeline Rule (RTX 4070 — `$0`)
+- **Clip Sweet Spot (`5–10s`):** Never generate an entire 8–15 min documentary as one continuous AI video. Use `5–10s` clips (`15–30s` max via `--continue-from` for key cinematic transitions).
+- **Shorts / Reels (`25–38s`):** Voiceover first (`-14 LUFS`) → **First `3–5s` Scroll-Stopper Hook** via `FreeVideo --mode video --preset reels` → **Middle (`3–4 clips × 4–5s`)** via `FreeVideo --mode image` (`Qwen-Image-2.1`) → `FreeVideo --mode video --first` (I2VA) + real archive/Pixabay cuts → Remotion/FFmpeg Infinite Loop (`yuv420p`).
+- **Long Documentaries (`8–15 min` — `25% / 25% / 50%` Golden Ratio):**
+  - **20–25% Hero AI Video (`8–12 clips × 5–8s`):** `FreeVideo` (`T2VA` / `I2VA` / `--continue-from`) concentrated on the **First `30–40s` Halo Effect**, **3-min & 6-min Pivots**, and climax beats.
+  - **25% Consistent Concept / Character Stills:** `FreeVideo --mode image` (`Qwen-Image-2.1-Turbo` / `--ref`) or `FLUX.1 Kontext` animated via Remotion 2.5D parallax or `FreeVideo --first`.
+  - **50% Evidence, Maps & Real Camera:** Pixabay 4K, NASA/ESA/DOJ/Wikimedia + Remotion 3D MapLibre / document highlights + Blender 5.3 OptiX.
+  - **100% Royalty-Free BGM:** `FreeVideo --mode music` (`ACE-Step 1.5 XL Turbo`) + `MMAudio` Foley (`-14 LUFS`).
+- **28-Style Director Library (5 Categories):** Before generating prompts, pick 1–2 visual style codes (`TARZ-01`–`TARZ-28`) and FreeVideo audio/music presets from `.agents/skills/youtube-ai-video-prompt-templates/references/style-library-23.md`.
+
+---
+
+## ☁️ Cloud Models (`inference.sh` / `belt`)
+
 Generate videos with 40+ AI models via [inference.sh](https://inference.sh) CLI.
 
 ![AI Video Generation](https://cloud.inference.sh/app/files/u/4mg21r6ta37mpaz6ktzwtt8krr/01kg2c0egyg243mnyth4y6g51q.jpeg)
